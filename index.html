@@ -11,13 +11,15 @@
   <meta name="apple-mobile-web-app-title" content="یادم نره" />
   <meta name="theme-color" content="#0b1d7a" />
 
-  <!-- Inline SVG App Icon for iPhone Home Screen -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231836b8'/%3E%3Cstop offset='100%25' stop-color='%23060b19'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g)'/%3E%3Cpath d='M256 122 C196 175 162 240 162 325 L196 325 C196 258 218 205 256 168 C294 205 316 258 316 325 L350 325 C350 240 316 175 256 122 Z' fill='%23ffffff'/%3E%3Cpath d='M256 198 C222 228 208 268 208 325 L236 325 C236 282 244 252 256 238 C268 252 276 282 276 325 L304 325 C304 268 290 228 256 198 Z' fill='%2393c5fd'/%3E%3Ccircle cx='256' cy='366' r='16' fill='%23eab308'/%3E%3C/svg%3E" />
+  <!-- Dynamic PNG Icons & Manifest (populated on load via 512x512 Canvas) -->
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="512x512" href="" />
+  <link id="faviconIcon" rel="icon" type="image/png" href="" />
+  <link id="pwaManifest" rel="manifest" href="" />
 
   <!-- Persian Font: Vazirmatn -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -36,7 +38,7 @@
 
   <style>
     :root {
-      --sat: env(safe-area-inset-top, 20px);
+      --sat: env(safe-area-inset-top, 16px);
       --sab: env(safe-area-inset-bottom, 16px);
     }
 
@@ -56,13 +58,13 @@
 
     /* Dark Mode Canvas */
     html.dark body {
-      background-color: #060b19;
+      background-color: #080d1e;
       color: #f1f5f9;
     }
 
     /* Light Mode Canvas */
     html:not(.dark) body {
-      background: #eef2ff;
+      background-color: #eef2ff;
       color: #0f172a;
     }
 
@@ -72,18 +74,18 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 330px;
+      height: 340px;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
     }
 
     html.dark .hero-backdrop {
-      background: linear-gradient(180deg, #0b1d7a 0%, #1836b8 42%, rgba(6, 11, 25, 0) 100%);
+      background: linear-gradient(180deg, #1e3a8a 0%, #111f4d 48%, rgba(8, 13, 30, 0) 100%);
     }
 
     html:not(.dark) .hero-backdrop {
-      background: linear-gradient(180deg, #1230b8 0%, #2954e0 48%, #eef2ff 100%);
+      background: linear-gradient(180deg, #1d4ed8 0%, #3b82f6 52%, #eef2ff 100%);
     }
 
     /* Luxury Frosted Glass Cards */
@@ -95,24 +97,24 @@
     }
 
     html.dark .glass-card {
-      background: rgba(15, 23, 46, 0.78);
+      background: rgba(18, 27, 56, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.14);
-      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
     }
 
     html:not(.dark) .glass-card {
       background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 10px 28px -10px rgba(30, 58, 138, 0.12);
+      box-shadow: 0 10px 28px -10px rgba(30, 58, 138, 0.14);
     }
 
-    /* Signature Floating Dark Navy Glass Bottom Navigation (Always Dark in Both Modes) */
+    /* Floating Midnight-Navy Glass Bottom Navigation */
     .floating-nav {
-      background: rgba(11, 19, 43, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(13, 21, 46, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 18px 40px -8px rgba(4, 9, 28, 0.68);
+      box-shadow: 0 18px 40px -8px rgba(4, 9, 28, 0.7);
       border-radius: 28px;
     }
 
@@ -129,7 +131,7 @@
       -webkit-backdrop-filter: blur(26px);
     }
     html.dark .sheet-glass {
-      background: rgba(12, 19, 38, 0.96);
+      background: rgba(12, 19, 38, 0.97);
       border-top: 1px solid rgba(148, 163, 184, 0.16);
     }
     html:not(.dark) .sheet-glass {
@@ -138,15 +140,9 @@
       box-shadow: 0 -16px 40px rgba(15, 35, 100, 0.15);
     }
 
-    /* Native iOS Date/Time Inputs */
-    html.dark input[type="date"],
-    html.dark input[type="time"] {
-      color-scheme: dark;
-    }
-    html:not(.dark) input[type="date"],
-    html:not(.dark) input[type="time"] {
-      color-scheme: light;
-    }
+    /* Native iOS Time Input */
+    html.dark input[type="time"] { color-scheme: dark; }
+    html:not(.dark) input[type="time"] { color-scheme: light; }
 
     /* Hold-to-Complete Fill Bar */
     .hold-btn {
@@ -198,11 +194,11 @@
 <body class="min-h-screen">
 
   <!-- Mobile-First App Shell -->
-  <div class="relative max-w-[430px] mx-auto min-h-screen overflow-x-hidden" style="padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 110px);">
+  <div class="relative max-w-[430px] mx-auto min-h-screen overflow-x-hidden" style="padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 114px);">
 
-    <!-- Atmospheric Deep Cobalt Header + Subtle Pointed-Arch Watermark -->
+    <!-- Atmospheric Deep Cobalt Header + Concentric Geometric Arch Watermark -->
     <div class="hero-backdrop">
-      <svg class="absolute top-6 left-1/2 -translate-x-1/2 w-[380px] h-[280px] opacity-[0.09] pointer-events-none" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="absolute top-6 left-1/2 -translate-x-1/2 w-[390px] h-[290px] opacity-[0.09] pointer-events-none" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M200 12 C110 85 52 178 44 295" stroke="white" stroke-width="1.5"/>
         <path d="M200 12 C290 85 348 178 356 295" stroke="white" stroke-width="1.5"/>
         <path d="M200 56 C132 115 88 192 82 295" stroke="white" stroke-width="1.4"/>
@@ -214,26 +210,38 @@
       </svg>
     </div>
 
-    <!-- Top Header Content (Generous iPhone Safe-Area Padding) -->
-    <header class="relative z-10 px-5" style="padding-top: calc(max(env(safe-area-inset-top, 20px), 20px) + 18px);">
-      <!-- Top Row -->
+    <!-- Top Header Content (Safe Area Protected for iPhone Dynamic Island & Clock) -->
+    <header class="relative z-10 px-5" style="padding-top: calc(env(safe-area-inset-top, 16px) + 18px);">
       <div class="flex items-center justify-between">
-        <!-- Right Side: Brand Badge + Greeting -->
+        <!-- Right Side: Bespoke Luxury Logo + Greeting -->
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-[#0c1a5c]/90 border border-white/20 shadow-lg flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
-              <path d="M16 4C11 9 8 15 8 24H11.5C11.5 17.5 13.3 12.6 16 9.4C18.7 12.6 20.5 17.5 20.5 24H24C24 15 21 9 16 4Z" fill="currentColor"/>
-              <path d="M16 12.5C13.6 15 12.5 18.5 12.5 24H15C15 20 15.4 17.5 16 16.5C16.6 17.5 17 20 17 24H19.5C19.5 18.5 18.4 15 16 12.5Z" fill="#93C5FD"/>
-              <circle cx="16" cy="27.2" r="1.8" fill="#EAB308"/>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#1e3a8a] to-[#091230] border border-white/20 shadow-lg flex items-center justify-center shrink-0 overflow-hidden">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logoArchGrad" x1="32" y1="8" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#60a5fa"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+                <linearGradient id="logoGoldGrad" x1="22" y1="26" x2="44" y2="50" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Geometric Arch -->
+              <path d="M32 10 C20 19 14 31 14 48 H20.5 C20.5 34.5 24.5 24.5 32 18.2 C39.5 24.5 43.5 34.5 43.5 48 H50 C50 31 44 19 32 10 Z" fill="url(#logoArchGrad)"/>
+              <!-- Inner Bell / Checkmark Spark -->
+              <path d="M25.5 38.5 L30.2 43.2 L40.5 31.5" stroke="url(#logoGoldGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Top Spark Dot -->
+              <circle cx="32" cy="53" r="3.2" fill="#fbbf24"/>
             </svg>
           </div>
           <div>
             <p class="text-[15px] font-bold text-white leading-tight">سلام، خوش اومدی</p>
-            <p class="text-[11px] text-blue-100/80 mt-0.5">یادم نره - دستیار هوشمند کارها</p>
+            <p class="text-[11px] text-blue-100/80 mt-0.5">یادم نره • دستیار هوشمند کارها</p>
           </div>
         </div>
 
-        <!-- Left Side: Circular Frosted Glass Theme Toggle -->
+        <!-- Left Side: Circular Frosted Theme Toggle -->
         <button onclick="toggleTheme()" aria-label="تغییر تم" class="w-[42px] h-[42px] rounded-full bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-md flex items-center justify-center text-white transition active:scale-95">
           <svg id="iconSun" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4"/>
@@ -246,9 +254,15 @@
       </div>
 
       <!-- Dynamic Hero Title -->
-      <div class="mt-6 mb-5">
-        <h1 id="heroTitle" class="text-[28px] font-extrabold text-white tracking-tight leading-tight">داشبورد</h1>
-        <p id="heroSubtitle" class="text-[13px] text-blue-100/80 mt-1">خلاصه امروز؛ ببین کجا باید پیگیری کنی.</p>
+      <div class="mt-6 mb-5 flex items-end justify-between gap-2">
+        <div>
+          <h1 id="heroTitle" class="text-[28px] font-extrabold text-white tracking-tight leading-tight">داشبورد</h1>
+          <p id="heroSubtitle" class="text-[13px] text-blue-100/80 mt-1">خلاصه امروز؛ ببین کجا باید پیگیری کنی.</p>
+        </div>
+        <button onclick="openAddEditSheet()" class="h-10 px-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-md text-white text-xs font-bold flex items-center gap-1 active:scale-95 transition shrink-0">
+          <span class="text-base leading-none">+</span>
+          <span>کار جدید</span>
+        </button>
       </div>
     </header>
 
@@ -260,11 +274,20 @@
       <!-- ===================================================== -->
       <section id="view-home" class="space-y-4">
 
+        <!-- Today's Full Shamsi Date Pill -->
+        <div class="flex items-center justify-between px-1">
+          <span id="todayJalaliPill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 dark:bg-white/10 border border-white/20 backdrop-blur-md text-[11px] font-bold text-white shadow-sm"></span>
+          <span class="text-[10px] font-bold text-blue-100/75">نسخه ۳.۰</span>
+        </div>
+
         <!-- Card 1: پیگیری هفته (Progress Rings) -->
         <div class="glass-card p-5">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="text-[15px] font-bold dark:text-white text-slate-800">پیگیری هفته</h2>
-            <span id="todayJalaliChip" class="text-[11px] font-medium dark:text-slate-400 text-slate-500"></span>
+            <div class="flex items-center gap-2.5">
+              <span class="w-1 h-[18px] rounded-full bg-blue-500 shadow-[0_0_10px_#3b82f6]"></span>
+              <h2 class="text-[15px] font-bold dark:text-white text-slate-800">پیگیری هفته</h2>
+            </div>
+            <span class="text-[11px] font-medium dark:text-slate-400 text-slate-500">عملکرد هوشمند</span>
           </div>
 
           <div class="grid grid-cols-2 gap-4 pt-1">
@@ -283,54 +306,60 @@
               <p class="text-[11px] font-medium dark:text-slate-400 text-slate-500 mt-3 text-center">کارهای انجام‌شده (۷ روز)</p>
             </div>
 
-            <!-- Ring 2: Critical Tasks Completed (Gold) -->
+            <!-- Ring 2: Today's Progress (Gold) -->
             <div class="flex flex-col items-center">
               <div class="relative w-[96px] h-[96px]">
                 <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
                   <circle cx="50" cy="50" r="40" fill="none" class="dark:stroke-slate-700/60 stroke-slate-200/80" stroke-width="8"/>
-                  <circle id="ringCritical" cx="50" cy="50" r="40" fill="none" stroke="#eab308" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.32" stroke-dashoffset="251.32" style="transition: stroke-dashoffset 0.7s ease;"/>
+                  <circle id="ringToday" cx="50" cy="50" r="40" fill="none" stroke="#eab308" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.32" stroke-dashoffset="251.32" style="transition: stroke-dashoffset 0.7s ease;"/>
                 </svg>
                 <span class="absolute top-[6px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#eab308]"></span>
                 <div class="absolute inset-0 flex items-center justify-center">
-                  <span id="pctCritical" class="text-lg font-extrabold dark:text-white text-slate-800">۰٪</span>
+                  <span id="pctToday" class="text-lg font-extrabold dark:text-white text-slate-800">۰٪</span>
                 </div>
               </div>
-              <p class="text-[11px] font-medium dark:text-slate-400 text-slate-500 mt-3 text-center">کارهای حیاتی تکمیل‌شده</p>
+              <p class="text-[11px] font-medium dark:text-slate-400 text-slate-500 mt-3 text-center">پیشرفت امروز</p>
             </div>
           </div>
         </div>
 
-        <!-- Row 2: 3-Column Stat Cards -->
+        <!-- Row 2: 3 Compact Stat Cards -->
         <div class="grid grid-cols-3 gap-3">
-          <div class="glass-card p-4 flex flex-col justify-between min-h-[100px]">
-            <p class="text-[11px] font-medium dark:text-slate-400 text-slate-500">یادآور باز</p>
+          <div class="glass-card p-4 flex flex-col justify-between min-h-[96px]">
+            <p class="text-[11px] font-medium dark:text-slate-400 text-slate-500">کار باز</p>
             <p id="statOpen" class="text-2xl font-extrabold dark:text-white text-slate-800 mt-2">۰</p>
           </div>
-          <div class="glass-card p-4 flex flex-col justify-between min-h-[100px]">
-            <p class="text-[11px] font-medium dark:text-slate-400 text-slate-500">آلارم‌دار</p>
-            <p id="statAlarm" class="text-2xl font-extrabold text-amber-500 dark:text-amber-400 mt-2">۰</p>
+          <div class="glass-card p-4 flex flex-col justify-between min-h-[96px]">
+            <p class="text-[11px] font-medium dark:text-slate-400 text-slate-500">نزدیک (۲۴ ساعته)</p>
+            <p id="statNear24" class="text-2xl font-extrabold text-amber-500 dark:text-amber-400 mt-2">۰</p>
           </div>
-          <div class="glass-card p-4 flex flex-col justify-between min-h-[100px]">
+          <div class="glass-card p-4 flex flex-col justify-between min-h-[96px]">
             <p class="text-[11px] font-medium dark:text-slate-400 text-slate-500">انجام‌شده</p>
             <p id="statDone" class="text-2xl font-extrabold text-emerald-500 dark:text-emerald-400 mt-2">۰</p>
           </div>
         </div>
 
-        <!-- Card 3: Focus Card ("کار بعدی چیه؟") -->
-        <div id="focusCardWrap" class="hidden glass-card p-5 border-blue-500/35 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-2">
+        <!-- Card 3: Focus Card ("مهم‌ترین کار الان") -->
+        <div id="focusCardWrap" class="hidden glass-card p-5 border-blue-500/35 relative overflow-hidden space-y-3">
+          <div class="flex items-center justify-between">
             <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-blue-500 dark:text-blue-400">
               <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-              کار بعدی چیه؟
+              مهم‌ترین کار الان
             </span>
             <span id="focusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold"></span>
           </div>
-          <h3 id="focusTitle" class="text-base font-extrabold dark:text-white text-slate-800 leading-snug"></h3>
-          <p id="focusMeta" class="text-xs dark:text-slate-400 text-slate-500 mt-1"></p>
-          <div class="grid grid-cols-3 gap-2 mt-4">
-            <button id="focusDoneBtn" class="h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-600 dark:text-emerald-300 text-xs font-bold active:scale-95 transition">انجام شد</button>
-            <button id="focusSnoozeBtn" class="h-10 rounded-xl dark:bg-slate-800/90 bg-slate-100 dark:text-slate-200 text-slate-700 text-xs font-bold active:scale-95 transition">+۱۰ دقیقه</button>
-            <button id="focusAlarmBtn" class="h-10 rounded-xl bg-gradient-to-l from-amber-500 to-amber-400 text-slate-950 text-xs font-extrabold active:scale-95 transition">آلارم آیفون</button>
+          <div>
+            <h3 id="focusTitle" class="text-base font-extrabold dark:text-white text-slate-800 leading-snug"></h3>
+            <p id="focusMeta" class="text-xs dark:text-slate-400 text-slate-500 mt-1"></p>
+          </div>
+          <!-- Hold to Complete (1.5s) -->
+          <button id="focusHoldBtn" class="hold-btn w-full h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-600 dark:text-emerald-300 text-xs font-extrabold flex items-center justify-center">
+            <div class="hold-fill"></div>
+            <span class="relative z-10">نگه‌دار برای انجام شد (۱.۵ ثانیه)</span>
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="focusSnoozeBtn" class="h-10 rounded-xl dark:bg-slate-800/90 bg-slate-100 dark:text-slate-200 text-slate-700 text-xs font-bold active:scale-95 transition">+۱۰ دقیقه تعویق</button>
+            <button id="focusSmartAlertBtn" class="h-10 rounded-xl text-xs font-extrabold active:scale-95 transition px-2 truncate"></button>
           </div>
         </div>
 
@@ -338,7 +367,7 @@
         <div class="glass-card p-5">
           <div class="flex items-center justify-between mb-3.5">
             <div class="flex items-center gap-2.5">
-              <span class="w-1 h-5 rounded-full bg-blue-500"></span>
+              <span class="w-1 h-[18px] rounded-full bg-blue-500 shadow-[0_0_10px_#3b82f6]"></span>
               <h2 class="text-[15px] font-bold dark:text-white text-slate-800">یادآورهای امروز</h2>
             </div>
             <button onclick="switchTab('tasks', 'today')" class="text-xs font-bold text-blue-500 hover:text-blue-400 transition">همه</button>
@@ -352,17 +381,12 @@
       <!-- VIEW 2: TASKS ("کارها")                               -->
       <!-- ===================================================== -->
       <section id="view-tasks" class="hidden space-y-4">
-        <!-- Filter Bar + Add Button -->
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-            <button onclick="setTaskFilter('all')" id="filter-all" class="filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap">همه</button>
-            <button onclick="setTaskFilter('today')" id="filter-today" class="filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap">امروز</button>
-            <button onclick="setTaskFilter('overdue')" id="filter-overdue" class="filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap">عقب‌افتاده</button>
-            <button onclick="setTaskFilter('done')" id="filter-done" class="filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap">انجام‌شده</button>
-          </div>
-          <button onclick="openAddEditSheet()" class="shrink-0 h-10 px-4 rounded-2xl bg-gradient-to-l from-blue-600 to-blue-500 text-white text-xs font-bold shadow-lg shadow-blue-600/30 active:scale-95 transition">
-            + کار جدید
-          </button>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <button onclick="setTaskFilter('all')" id="filter-all" class="filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap">همه</button>
+          <button onclick="setTaskFilter('today')" id="filter-today" class="filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap">امروز</button>
+          <button onclick="setTaskFilter('future')" id="filter-future" class="filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap">آینده</button>
+          <button onclick="setTaskFilter('overdue')" id="filter-overdue" class="filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap">عقب‌افتاده</button>
+          <button onclick="setTaskFilter('done')" id="filter-done" class="filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap">انجام‌شده</button>
         </div>
 
         <!-- Tasks List -->
@@ -370,17 +394,16 @@
       </section>
 
       <!-- ===================================================== -->
-      <!-- VIEW 3: VOICE AI ("ثبت ویس")                          -->
+      <!-- VIEW 3: VOICE STUDIO ("ثبت ویس")                      -->
       <!-- ===================================================== -->
       <section id="view-voice" class="hidden space-y-4">
-        <!-- Main Driving Mic Orb Card -->
+        <!-- Giant Driving-Friendly Record Orb Card -->
         <div class="glass-card p-6 flex flex-col items-center text-center">
-          <p class="text-xs font-medium dark:text-slate-400 text-slate-500 mb-6 leading-relaxed max-w-[290px]">
+          <p class="text-xs font-medium dark:text-slate-400 text-slate-500 mb-6 leading-relaxed max-w-[300px]">
             مناسب پشت فرمون؛ یک‌بار بزن و راحت بگو:<br/>
-            <span class="dark:text-blue-300 text-blue-600 font-semibold">«فردا ساعت ۵ عصر برم پیش فلانی، خیلی مهمه آلارم بذار»</span>
+            <span class="dark:text-blue-300 text-blue-600 font-semibold">«پنج روز دیگه، دوشنبه ساعت ۹ شب یادم بنداز...»</span>
           </p>
 
-          <!-- Giant Circular Record Button -->
           <button id="voiceOrbBtn" onclick="toggleVoiceRecording()" class="w-36 h-36 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-[0_14px_40px_rgba(37,99,235,0.45)] border-4 border-white/25 flex flex-col items-center justify-center gap-1.5 transition active:scale-95">
             <svg id="orbMicIcon" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
@@ -391,7 +414,7 @@
             <span id="orbLabel" class="text-xs font-bold">شروع ضبط</span>
           </button>
 
-          <!-- Live Pulsing Audio Wave Animation -->
+          <!-- Live Equalizer Bars -->
           <div id="voiceWave" class="hidden items-center justify-center gap-1.5 h-8 mt-4">
             <span class="wave-bar" style="animation-delay:0s"></span>
             <span class="wave-bar" style="animation-delay:0.15s"></span>
@@ -405,7 +428,7 @@
           <p id="voiceErrorBox" class="hidden mt-3 w-full rounded-2xl bg-rose-500/15 border border-rose-500/35 p-3 text-[11px] text-rose-400 text-right leading-relaxed break-words"></p>
         </div>
 
-        <!-- AI Result Confirmation Card -->
+        <!-- AI Parsed Result Card with Smart 1-Tap Routing -->
         <div id="voiceResultCard" class="hidden glass-card p-5 border-emerald-500/35 space-y-3.5">
           <div class="flex items-center justify-between">
             <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-500">
@@ -415,24 +438,26 @@
             <button onclick="document.getElementById('voiceResultCard').classList.add('hidden')" class="text-xs dark:text-slate-400 text-slate-500">بستن</button>
           </div>
           <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="vrPriorityBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
+              <span id="vrRouteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold"></span>
+            </div>
             <h3 id="vrTitle" class="text-base font-extrabold dark:text-white text-slate-800"></h3>
             <p id="vrMeta" class="text-xs dark:text-slate-400 text-slate-500 mt-1"></p>
-            <p id="vrNotes" class="text-[11px] dark:text-slate-400 text-slate-500 mt-1"></p>
           </div>
-          <button id="vrAlarmBtn" class="w-full h-12 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
-            <span id="vrAlarmBtnText">کوک کردن آلارم در ساعت آیفون</span>
+          <button id="vrSmartBtn" class="w-full h-12 rounded-2xl text-xs font-extrabold shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2 px-4">
+            <span id="vrSmartBtnText"></span>
           </button>
         </div>
 
-        <!-- Fast Natural Text AI Input -->
+        <!-- Smart Natural Text AI Input -->
         <div class="glass-card p-4 space-y-3">
           <div class="flex items-center gap-2">
             <span class="w-1 h-4 rounded-full bg-blue-500"></span>
-            <h3 class="text-xs font-bold dark:text-white text-slate-800">ثبت هوشمند متنی با هوش مصنوعی</h3>
+            <h3 class="text-xs font-bold dark:text-white text-slate-800">ثبت هوشمند متنی</h3>
           </div>
           <div class="flex gap-2">
-            <input id="aiTextInput" type="text" placeholder="مثلاً: امشب ساعت ۹ قرص بخورم خیلی مهمه" class="flex-1 h-11 rounded-2xl dark:bg-slate-900/70 bg-slate-100/90 border dark:border-white/10 border-slate-200 px-3.5 text-xs dark:text-white text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500" />
+            <input id="aiTextInput" type="text" placeholder="مثلاً: بیستم بهمن ساعت ۱۰ صبح جلسه با مشتری" class="flex-1 h-11 rounded-2xl dark:bg-slate-900/70 bg-slate-100/90 border dark:border-white/10 border-slate-200 px-3.5 text-xs dark:text-white text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500" />
             <button id="aiTextBtn" onclick="processTextWithGemini()" class="h-11 px-4 rounded-2xl bg-blue-600 text-white text-xs font-bold active:scale-95 transition shrink-0">تحلیل</button>
           </div>
         </div>
@@ -443,11 +468,26 @@
       <!-- ===================================================== -->
       <section id="view-more" class="hidden space-y-4">
 
-        <!-- Gemini API Key & Auto Model Discovery Card -->
+        <!-- App Version & Zero-Data-Loss Update Card -->
+        <div class="glass-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-1 h-[18px] rounded-full bg-emerald-500"></span>
+              <h3 class="text-sm font-bold dark:text-white text-slate-800">نسخه و بروزرسانی</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-400 text-[10px] font-bold">v3.0 • شمسی و هوشمند</span>
+          </div>
+          <button onclick="forceAppUpdate()" class="w-full h-12 rounded-2xl bg-gradient-to-l from-blue-600 to-indigo-600 text-white text-xs font-extrabold shadow-lg shadow-blue-600/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>بروزرسانی برنامه به آخرین نسخه (بدون پاک شدن کارها)</span>
+          </button>
+        </div>
+
+        <!-- Gemini API Key & Auto Model Discovery -->
         <div class="glass-card p-5 space-y-3.5">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="w-1 h-5 rounded-full bg-blue-500"></span>
+              <span class="w-1 h-[18px] rounded-full bg-blue-500"></span>
               <h3 class="text-sm font-bold dark:text-white text-slate-800">کلید هوش مصنوعی جمینای</h3>
             </div>
             <button onclick="toggleApiVisibility()" class="text-[11px] font-bold text-blue-500">نمایش / مخفی</button>
@@ -460,39 +500,52 @@
             <button onclick="saveSettings()" class="h-11 rounded-2xl bg-blue-600 text-white text-xs font-bold shadow-md shadow-blue-600/25 active:scale-95 transition">ذخیره</button>
           </div>
 
-          <!-- Active Discovered Model Selector -->
           <div id="modelSelectorWrap" class="hidden space-y-1.5 pt-1">
-            <label class="block text-[11px] font-bold dark:text-slate-400 text-slate-500">مدل فعال جمینای (کشف‌شده از اکانت شما):</label>
+            <label class="block text-[11px] font-bold dark:text-slate-400 text-slate-500">مدل فعال جمینای:</label>
             <select id="settingModelSelect" onchange="onModelSelectChange()" dir="ltr" class="w-full h-10 rounded-xl dark:bg-slate-900 bg-slate-100 border dark:border-white/10 border-slate-200 px-3 text-xs font-mono dark:text-white text-slate-800"></select>
           </div>
 
-          <!-- Detailed Status / Error Box -->
           <div id="apiStatusBox" class="hidden rounded-2xl p-3 text-[11px] leading-relaxed break-words"></div>
         </div>
 
-        <!-- Apple Shortcuts Config Card -->
-        <div class="glass-card p-5 space-y-3.5">
+        <!-- Dual Apple Shortcuts Config (<=24h Clock & >24h Reminders) -->
+        <div class="glass-card p-5 space-y-4">
           <div class="flex items-center gap-2">
-            <span class="w-1 h-5 rounded-full bg-amber-500"></span>
-            <h3 class="text-sm font-bold dark:text-white text-slate-800">اتصال به ساعت آیفون (Shortcuts)</h3>
+            <span class="w-1 h-[18px] rounded-full bg-amber-500"></span>
+            <h3 class="text-sm font-bold dark:text-white text-slate-800">شورتکات‌های هوشمند آیفون</h3>
           </div>
-          <input id="settingShortcutName" type="text" dir="ltr" placeholder="SetTaskAlarm" class="w-full h-11 rounded-2xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-3.5 text-xs font-mono dark:text-white text-slate-800 focus:outline-none focus:border-blue-500" />
-          <button onclick="testShortcut()" class="w-full h-11 rounded-2xl dark:bg-amber-500/15 bg-amber-50 border border-amber-500/35 text-amber-600 dark:text-amber-300 text-xs font-bold active:scale-95 transition">
-            تست شورتکات آیفون (آلارم نمونه)
-          </button>
-          <div class="rounded-2xl dark:bg-slate-900/50 bg-slate-100/80 p-3 text-[11px] dark:text-slate-400 text-slate-600 space-y-1 leading-relaxed">
-            <p class="font-bold dark:text-slate-300 text-slate-700">راهنمای ۳ مرحله‌ای شورتکات <code dir="ltr">SetTaskAlarm</code>:</p>
-            <p>۱. <b>Split Text</b> روی Shortcut Input با جداکننده <code dir="ltr">|</code></p>
-            <p>۲. <b>Get First Item</b> (ساعت) و <b>Get Last Item</b> (عنوان)</p>
-            <p>۳. <b>Add Alarm</b> با ساعتِ اولی و عنوانِ دومی</p>
+
+          <!-- Shortcut 1: <= 24h Clock -->
+          <div class="space-y-2">
+            <label class="block text-[11px] font-bold text-amber-500">۱. زیر ۲۴ ساعت (آلارم ساعت آیفون - Clock)</label>
+            <div class="flex gap-2">
+              <input id="settingAlarmShortcut" type="text" dir="ltr" placeholder="SetTaskAlarm" class="flex-1 h-10 rounded-xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-3 text-xs font-mono dark:text-white text-slate-800" />
+              <button onclick="testAlarmShortcut()" class="h-10 px-3.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-500 text-xs font-bold active:scale-95 shrink-0">تست</button>
+            </div>
+          </div>
+
+          <!-- Shortcut 2: > 24h Reminders -->
+          <div class="space-y-2 pt-2 border-t dark:border-white/5 border-slate-200">
+            <label class="block text-[11px] font-bold text-cyan-500">۲. بالای ۲۴ ساعت (یادآور آیفون - Reminders)</label>
+            <div class="flex gap-2">
+              <input id="settingReminderShortcut" type="text" dir="ltr" placeholder="SetTaskReminder" class="flex-1 h-10 rounded-xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-3 text-xs font-mono dark:text-white text-slate-800" />
+              <button onclick="testReminderShortcut()" class="h-10 px-3.5 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-500 text-xs font-bold active:scale-95 shrink-0">تست</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl dark:bg-slate-900/50 bg-slate-100/80 p-3 text-[11px] dark:text-slate-400 text-slate-600 space-y-1.5 leading-relaxed">
+            <p class="font-bold dark:text-slate-300 text-slate-700">راهنمای شورتکات <code dir="ltr">SetTaskReminder</code>:</p>
+            <p>۱. <b>Split Text</b> روی Shortcut Input با <code dir="ltr">|</code></p>
+            <p>۲. <b>Get First Item</b> (تاریخ و ساعت) و <b>Get Last Item</b> (عنوان)</p>
+            <p>۳. <b>Add New Reminder</b> ← عنوان را <b>Last Item</b> بگذار، بخش Alert را <b>At Time</b> کن و زمانش را روی <b>First Item</b> بگذار.</p>
           </div>
         </div>
 
-        <!-- Nag Mode & Sound Settings -->
+        <!-- Sound & Nag Mode -->
         <div class="glass-card p-5 space-y-4">
           <div class="flex items-center gap-2">
-            <span class="w-1 h-5 rounded-full bg-blue-500"></span>
-            <h3 class="text-sm font-bold dark:text-white text-slate-800">حالت سماجت و زنگ</h3>
+            <span class="w-1 h-[18px] rounded-full bg-blue-500"></span>
+            <h3 class="text-sm font-bold dark:text-white text-slate-800">حالت سماجت و صدا</h3>
           </div>
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium dark:text-slate-300 text-slate-600">فاصله تکرار سماجت</span>
@@ -511,15 +564,31 @@
           </div>
         </div>
 
-        <!-- Backup & Reset Card -->
+        <!-- Logo Preview & Download PNG -->
         <div class="glass-card p-5 space-y-3">
           <div class="flex items-center gap-2">
-            <span class="w-1 h-5 rounded-full bg-blue-500"></span>
+            <span class="w-1 h-[18px] rounded-full bg-amber-400"></span>
+            <h3 class="text-sm font-bold dark:text-white text-slate-800">لوگوی اختصاصی آیفون</h3>
+          </div>
+          <div class="flex items-center gap-4">
+            <img id="logoPreviewImg" alt="لوگوی یادم نره" class="w-16 h-16 rounded-2xl shadow-lg border border-white/15 shrink-0" />
+            <div class="space-y-2 flex-1">
+              <p class="text-[11px] dark:text-slate-400 text-slate-500 leading-relaxed">این لوگو خودکار به عنوان آیکون صفحه اصلی آیفون (Add to Home Screen) تنظیم شده است.</p>
+              <button onclick="downloadLogoPng()" class="h-9 px-3.5 rounded-xl dark:bg-white/10 bg-slate-200 text-xs font-bold dark:text-white text-slate-800 active:scale-95">دانلود فایل لوگو (PNG)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backup & Restore -->
+        <div class="glass-card p-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-1 h-[18px] rounded-full bg-blue-500"></span>
             <h3 class="text-sm font-bold dark:text-white text-slate-800">پشتیبان‌گیری</h3>
           </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="exportData()" class="h-10 rounded-xl dark:bg-slate-800/90 bg-slate-100 text-xs font-bold dark:text-slate-200 text-slate-700 active:scale-95">خروجی JSON</button>
-            <label class="h-10 rounded-xl dark:bg-slate-800/90 bg-slate-100 text-xs font-bold dark:text-slate-200 text-slate-700 flex items-center justify-center cursor-pointer active:scale-95">
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="exportData()" class="h-10 rounded-xl dark:bg-slate-800/90 bg-slate-100 text-[11px] font-bold dark:text-slate-200 text-slate-700 active:scale-95">دانلود JSON</button>
+            <button onclick="copyBackupJson()" class="h-10 rounded-xl dark:bg-slate-800/90 bg-slate-100 text-[11px] font-bold dark:text-slate-200 text-slate-700 active:scale-95">کپی بکاپ</button>
+            <label class="h-10 rounded-xl dark:bg-slate-800/90 bg-slate-100 text-[11px] font-bold dark:text-slate-200 text-slate-700 flex items-center justify-center cursor-pointer active:scale-95">
               بازیابی JSON
               <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
             </label>
@@ -531,10 +600,9 @@
     </main>
 
     <!-- ===================================================== -->
-    <!-- SIGNATURE FLOATING DARK GLASS BOTTOM NAVIGATION       -->
+    <!-- FLOATING MIDNIGHT-NAVY GLASS BOTTOM NAVIGATION        -->
     <!-- ===================================================== -->
     <nav class="fixed left-1/2 -translate-x-1/2 z-30 floating-nav px-2.5 py-2 flex items-center justify-between" style="bottom: calc(env(safe-area-inset-bottom, 16px) + 10px); width: calc(100% - 32px); max-width: 398px;">
-      <!-- 1. خانه -->
       <button onclick="switchTab('home')" id="nav-home" class="nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
@@ -542,7 +610,6 @@
         <span class="text-[11px] font-bold mt-1">خانه</span>
       </button>
 
-      <!-- 2. کارها (with Gold Badge) -->
       <button onclick="switchTab('tasks')" id="nav-tasks" class="nav-item relative flex-1 flex flex-col items-center justify-center py-2 px-1 transition">
         <span id="tasksBadge" class="hidden absolute top-1 left-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center shadow-md">۰</span>
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
@@ -551,7 +618,6 @@
         <span class="text-[11px] font-bold mt-1">کارها</span>
       </button>
 
-      <!-- 3. ثبت ویس -->
       <button onclick="switchTab('voice')" id="nav-voice" class="nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
@@ -559,7 +625,6 @@
         <span class="text-[11px] font-bold mt-1">ثبت ویس</span>
       </button>
 
-      <!-- 4. بیشتر -->
       <button onclick="switchTab('more')" id="nav-more" class="nav-item flex-1 flex flex-col items-center justify-center py-2 px-1 transition">
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
           <circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>
@@ -587,27 +652,25 @@
         <button onclick="closeDetailSheet()" class="w-9 h-9 rounded-full dark:bg-white/10 bg-slate-200/80 dark:text-slate-300 text-slate-600 flex items-center justify-center text-sm shrink-0">✕</button>
       </div>
 
-      <!-- Hold 2 Seconds to Complete -->
+      <!-- Hold 1.5s to Complete -->
       <button id="dsHoldBtn" class="hold-btn w-full h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-300 font-extrabold text-sm flex items-center justify-center">
         <div class="hold-fill"></div>
-        <span class="relative z-10">نگه‌دار برای انجام شد (۲ ثانیه)</span>
+        <span class="relative z-10">نگه‌دار برای انجام شد (۱.۵ ثانیه)</span>
       </button>
 
-      <!-- One-Tap Snooze Grid -->
+      <!-- One-Tap Reschedule -->
       <div class="space-y-2">
         <p class="text-[11px] font-bold dark:text-slate-400 text-slate-500">تعویق سریع:</p>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="snoozeSelectedTask('10m')" class="h-11 rounded-2xl dark:bg-slate-800/80 bg-slate-100 dark:text-slate-200 text-slate-700 text-xs font-bold active:scale-95">۱۰ دقیقه دیگه</button>
           <button onclick="snoozeSelectedTask('1h')" class="h-11 rounded-2xl dark:bg-slate-800/80 bg-slate-100 dark:text-slate-200 text-slate-700 text-xs font-bold active:scale-95">۱ ساعت دیگه</button>
-          <button onclick="snoozeSelectedTask('tonight')" class="h-11 rounded-2xl dark:bg-slate-800/80 bg-slate-100 dark:text-slate-200 text-slate-700 text-xs font-bold active:scale-95">امشب ساعت ۲۱</button>
-          <button onclick="snoozeSelectedTask('tomorrow')" class="h-11 rounded-2xl dark:bg-slate-800/80 bg-slate-100 dark:text-slate-200 text-slate-700 text-xs font-bold active:scale-95">فردا صبح ۹</button>
+          <button onclick="snoozeSelectedTask('tonight')" class="h-11 rounded-2xl dark:bg-slate-800/80 bg-slate-100 dark:text-slate-200 text-slate-700 text-xs font-bold active:scale-95">امشب ۲۱:۰۰</button>
+          <button onclick="snoozeSelectedTask('tomorrow')" class="h-11 rounded-2xl dark:bg-slate-800/80 bg-slate-100 dark:text-slate-200 text-slate-700 text-xs font-bold active:scale-95">فردا ۰۹:۰۰</button>
         </div>
       </div>
 
-      <!-- Direct iPhone Clock Alarm -->
-      <button onclick="triggerShortcutForSelected()" class="w-full h-12 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/25 active:scale-[0.98] transition">
-        کوک کردن آلارم در ساعت آیفون
-      </button>
+      <!-- Smart <=24h Clock / >24h Reminders Button -->
+      <button id="dsSmartAlertBtn" onclick="triggerSmartShortcutForSelected()" class="w-full h-12 rounded-2xl text-xs font-extrabold shadow-lg active:scale-[0.98] transition"></button>
 
       <!-- Edit / Delete -->
       <div class="grid grid-cols-2 gap-2 pt-1">
@@ -618,10 +681,10 @@
   </div>
 
   <!-- ===================================================== -->
-  <!-- MANUAL ADD / EDIT TASK BOTTOM SHEET                   -->
+  <!-- MANUAL ADD / EDIT TASK MODAL (FULL JALALI PICKER)     -->
   <!-- ===================================================== -->
   <div id="formSheet" class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-sm flex items-end justify-center" onclick="if(event.target===this) closeFormSheet()">
-    <div class="w-full max-w-[430px] sheet-glass rounded-t-[30px] p-5 max-h-[90vh] overflow-y-auto no-scrollbar" style="padding-bottom: calc(24px + var(--sab));">
+    <div class="w-full max-w-[430px] sheet-glass rounded-t-[30px] p-5 max-h-[92vh] overflow-y-auto no-scrollbar" style="padding-bottom: calc(24px + var(--sab));">
       <div class="w-10 h-1 rounded-full dark:bg-white/20 bg-slate-300 mx-auto mb-4"></div>
       <div class="flex items-center justify-between mb-4">
         <h3 id="formHeading" class="text-base font-extrabold dark:text-white text-slate-800">کار جدید</h3>
@@ -630,22 +693,49 @@
 
       <form id="taskForm" onsubmit="saveTaskForm(event)" class="space-y-4">
         <input type="hidden" id="fId" />
+
         <div>
           <label class="block text-xs font-bold dark:text-slate-300 text-slate-600 mb-1.5">عنوان کار</label>
           <input id="fTitle" type="text" required placeholder="مثلاً: تماس با مهندس رضایی" class="w-full h-12 rounded-2xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-4 text-sm dark:text-white text-slate-800 focus:outline-none focus:border-blue-500" />
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold dark:text-slate-300 text-slate-600 mb-1.5">تاریخ</label>
-            <input id="fDate" type="date" required class="w-full h-12 rounded-2xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-3 text-sm dark:text-white text-slate-800 focus:outline-none focus:border-blue-500" />
+        <!-- Quick Jalali Date Chips -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold dark:text-slate-300 text-slate-600">تاریخ شمسی</label>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" onclick="applyQuickJalaliOffset(0)" class="px-3 py-1.5 rounded-xl dark:bg-white/10 bg-slate-100 text-[11px] font-bold dark:text-slate-200 text-slate-700 active:scale-95 whitespace-nowrap">امروز</button>
+            <button type="button" onclick="applyQuickJalaliOffset(1)" class="px-3 py-1.5 rounded-xl dark:bg-white/10 bg-slate-100 text-[11px] font-bold dark:text-slate-200 text-slate-700 active:scale-95 whitespace-nowrap">فردا</button>
+            <button type="button" onclick="applyQuickJalaliOffset(2)" class="px-3 py-1.5 rounded-xl dark:bg-white/10 bg-slate-100 text-[11px] font-bold dark:text-slate-200 text-slate-700 active:scale-95 whitespace-nowrap">پس‌فردا</button>
+            <button type="button" onclick="applyQuickJalaliOffset(5)" class="px-3 py-1.5 rounded-xl dark:bg-white/10 bg-slate-100 text-[11px] font-bold dark:text-slate-200 text-slate-700 active:scale-95 whitespace-nowrap">۵ روز دیگه</button>
+            <button type="button" onclick="applyQuickJalaliOffset(7)" class="px-3 py-1.5 rounded-xl dark:bg-white/10 bg-slate-100 text-[11px] font-bold dark:text-slate-200 text-slate-700 active:scale-95 whitespace-nowrap">هفته بعد</button>
           </div>
-          <div>
-            <label class="block text-xs font-bold dark:text-slate-300 text-slate-600 mb-1.5">ساعت</label>
-            <input id="fTime" type="time" required class="w-full h-12 rounded-2xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-3 text-sm dark:text-white text-slate-800 focus:outline-none focus:border-blue-500" />
+
+          <!-- 3-Dropdown Jalali Selector: Day / Month / Year -->
+          <div class="grid grid-cols-3 gap-2">
+            <select id="fJDay" onchange="updateFormRoutingBanner()" class="h-11 rounded-2xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-3 text-xs font-bold dark:text-white text-slate-800"></select>
+            <select id="fJMonth" onchange="refreshJalaliDayOptions(); updateFormRoutingBanner();" class="h-11 rounded-2xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-2.5 text-xs font-bold dark:text-white text-slate-800"></select>
+            <select id="fJYear" onchange="refreshJalaliDayOptions(); updateFormRoutingBanner();" class="h-11 rounded-2xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-3 text-xs font-bold dark:text-white text-slate-800"></select>
           </div>
         </div>
 
+        <!-- Time + Quick Time Chips -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold dark:text-slate-300 text-slate-600">ساعت</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="setFormTime('09:00')" class="px-2.5 py-1 rounded-lg dark:bg-white/10 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600">۰۹:۰۰</button>
+              <button type="button" onclick="setFormTime('14:00')" class="px-2.5 py-1 rounded-lg dark:bg-white/10 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600">۱۴:۰۰</button>
+              <button type="button" onclick="setFormTime('18:00')" class="px-2.5 py-1 rounded-lg dark:bg-white/10 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600">۱۸:۰۰</button>
+              <button type="button" onclick="setFormTime('21:00')" class="px-2.5 py-1 rounded-lg dark:bg-white/10 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600">۲۱:۰۰</button>
+            </div>
+          </div>
+          <input id="fTime" type="time" required oninput="updateFormRoutingBanner()" class="w-full h-11 rounded-2xl dark:bg-slate-900/80 bg-slate-100 border dark:border-white/10 border-slate-200 px-3.5 text-sm dark:text-white text-slate-800 focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <!-- Live Smart Routing Indicator Banner -->
+        <div id="formRoutingBanner" class="rounded-2xl px-3.5 py-2.5 text-[11px] font-bold flex items-center gap-2 transition"></div>
+
+        <!-- Priority -->
         <div>
           <label class="block text-xs font-bold dark:text-slate-300 text-slate-600 mb-1.5">اولویت</label>
           <div class="grid grid-cols-3 gap-2">
@@ -659,12 +749,13 @@
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="fPriority" value="critical" class="peer hidden" />
-              <div class="h-11 rounded-2xl border dark:border-white/10 border-slate-200 dark:bg-slate-900/60 bg-slate-100 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-500 dark:text-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center transition">حیاتی + آلارم</div>
+              <div class="h-11 rounded-2xl border dark:border-white/10 border-slate-200 dark:bg-slate-900/60 bg-slate-100 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-500 dark:text-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center transition">حیاتی / آلارم</div>
             </label>
           </div>
         </div>
 
-        <div class="rounded-2xl dark:bg-slate-900/60 bg-slate-100 px-4 py-3.5 space-y-3">
+        <!-- Nag Mode Toggle -->
+        <div class="rounded-2xl dark:bg-slate-900/60 bg-slate-100 px-4 py-3.5">
           <label class="flex items-center justify-between cursor-pointer">
             <div>
               <p class="text-xs font-bold dark:text-white text-slate-800">حالت سماجت</p>
@@ -672,14 +763,6 @@
             </div>
             <input id="fNag" type="checkbox" class="w-5 h-5 accent-blue-600 rounded" />
           </label>
-          <div class="flex items-center justify-between pt-1 border-t dark:border-white/5 border-slate-200">
-            <span class="text-[11px] dark:text-slate-400 text-slate-500">تکرار سماجت</span>
-            <select id="fNagMin" class="h-8 rounded-xl dark:bg-slate-800 bg-white px-2.5 text-xs font-bold dark:text-white text-slate-800">
-              <option value="5">هر ۵ دقیقه</option>
-              <option value="10">هر ۱۰ دقیقه</option>
-              <option value="15">هر ۱۵ دقیقه</option>
-            </select>
-          </div>
         </div>
 
         <div>
@@ -697,43 +780,251 @@
   <!-- ===================================================== -->
   <!-- FULL-SCREEN NAG MODE / PERSISTENT ALERT OVERLAY       -->
   <!-- ===================================================== -->
-  <div id="nagModal" class="hidden fixed inset-0 z-50 bg-[#060b19]/95 backdrop-blur-2xl flex flex-col justify-between p-6 text-white" style="padding-top: calc(max(env(safe-area-inset-top, 20px), 20px) + 24px); padding-bottom: calc(28px + var(--sab));">
+  <div id="nagModal" class="hidden fixed inset-0 z-50 bg-[#080d1e]/95 backdrop-blur-2xl flex flex-col justify-between p-6 text-white" style="padding-top: calc(env(safe-area-inset-top, 16px) + 28px); padding-bottom: calc(28px + var(--sab));">
     <div class="text-center space-y-2 mt-6">
       <span class="inline-block px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold">یادآوری سماجتی</span>
       <p id="nagTime" class="text-5xl font-extrabold font-mono pt-3"></p>
+      <p id="nagDateLabel" class="text-xs text-blue-200/80"></p>
       <h2 id="nagTitle" class="text-2xl font-extrabold leading-relaxed pt-2"></h2>
     </div>
 
     <div class="max-w-sm w-full mx-auto space-y-3.5">
       <button id="nagHoldBtn" class="hold-btn w-full h-16 rounded-3xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-200 font-extrabold text-sm flex items-center justify-center">
         <div class="hold-fill"></div>
-        <span class="relative z-10">نگه‌دار برای انجام شد (۲ ثانیه)</span>
+        <span class="relative z-10">نگه‌دار برای انجام شد (۱.۵ ثانیه)</span>
       </button>
 
       <div class="grid grid-cols-2 gap-2.5">
         <button onclick="snoozeNag('10m')" class="h-12 rounded-2xl bg-white/10 border border-white/10 text-xs font-bold">۱۰ دقیقه دیگه</button>
         <button onclick="snoozeNag('1h')" class="h-12 rounded-2xl bg-white/10 border border-white/10 text-xs font-bold">۱ ساعت دیگه</button>
-        <button onclick="snoozeNag('tonight')" class="h-12 rounded-2xl bg-white/10 border border-white/10 text-xs font-bold">امشب ساعت ۲۱</button>
-        <button onclick="snoozeNag('tomorrow')" class="h-12 rounded-2xl bg-white/10 border border-white/10 text-xs font-bold">فردا صبح ۹</button>
+        <button onclick="snoozeNag('tonight')" class="h-12 rounded-2xl bg-white/10 border border-white/10 text-xs font-bold">امشب ۲۱:۰۰</button>
+        <button onclick="snoozeNag('tomorrow')" class="h-12 rounded-2xl bg-white/10 border border-white/10 text-xs font-bold">فردا ۰۹:۰۰</button>
       </div>
 
-      <button onclick="triggerShortcutForNag()" class="w-full h-12 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/30">
-        کوک آلارم ساعت آیفون
-      </button>
-
+      <button id="nagSmartBtn" onclick="triggerSmartShortcutForNag()" class="w-full h-12 rounded-2xl text-xs font-extrabold shadow-lg"></button>
       <button onclick="stopAlarmLoop()" class="w-full py-2 text-xs text-slate-400">قطع صدای زنگ</button>
     </div>
   </div>
 
   <!-- Sleek Floating Toast -->
-  <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 z-50 max-w-[360px] w-[90%] rounded-2xl bg-[#0b132b]/95 border border-white/15 backdrop-blur-xl px-4 py-3 text-xs font-bold text-white text-center shadow-2xl" style="top: calc(max(env(safe-area-inset-top, 20px), 20px) + 12px);"></div>
+  <div id="toast" class="hidden fixed left-1/2 -translate-x-1/2 z-50 max-w-[360px] w-[90%] rounded-2xl bg-[#0d152e]/95 border border-white/15 backdrop-blur-xl px-4 py-3 text-xs font-bold text-white text-center shadow-2xl" style="top: calc(env(safe-area-inset-top, 16px) + 14px);"></div>
 
   <script>
     // =========================================================
-    // 1. STATE & PERSISTENCE
+    // 1. BUILT-IN JALALI (SHAMSI) CALENDAR ENGINE (ZERO DEPS)
     // =========================================================
-    const TASKS_KEY = 'yadamnare_v2_tasks';
-    const SETTINGS_KEY = 'yadamnare_v2_settings';
+    const JALALI_MONTHS = [
+      'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+      'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
+    ];
+    const PERSIAN_WEEKDAYS = [
+      'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'
+    ];
+
+    function gregorianToJalali(gy, gm, gd) {
+      const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+      const gy2 = (gm > 2) ? (gy + 1) : gy;
+      let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+      let jy = -1595 + (33 * Math.floor(days / 12053));
+      days %= 12053;
+      jy += 4 * Math.floor(days / 1461);
+      days %= 1461;
+      if (days > 365) {
+        jy += Math.floor((days - 1) / 365);
+        days = (days - 1) % 365;
+      }
+      let jm, jd;
+      if (days < 186) {
+        jm = 1 + Math.floor(days / 31);
+        jd = 1 + (days % 31);
+      } else {
+        jm = 7 + Math.floor((days - 186) / 30);
+        jd = 1 + ((days - 186) % 30);
+      }
+      return { jy, jm, jd };
+    }
+
+    function jalaliToGregorian(jy, jm, jd) {
+      jy += 1595;
+      let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+      let gy = 400 * Math.floor(days / 146097);
+      days %= 146097;
+      if (days > 36524) {
+        gy += 100 * Math.floor(--days / 36524);
+        days %= 36524;
+        if (days >= 365) days++;
+      }
+      gy += 4 * Math.floor(days / 1461);
+      days %= 1461;
+      if (days > 365) {
+        gy += Math.floor((days - 1) / 365);
+        days = (days - 1) % 365;
+      }
+      let gd = days + 1;
+      const sal_a = [0, 31, ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      let gm;
+      for (gm = 0; gm < 13 && gd > sal_a[gm]; gm++) gd -= sal_a[gm];
+      return { gy, gm, gd };
+    }
+
+    function isJalaliLeap(jy) {
+      // Check if 30 Esfand converts cleanly back to 30 Esfand
+      const g = jalaliToGregorian(jy, 12, 30);
+      const back = gregorianToJalali(g.gy, g.gm, g.gd);
+      return back.jm === 12 && back.jd === 30;
+    }
+
+    function jalaliMonthLength(jy, jm) {
+      if (jm <= 6) return 31;
+      if (jm <= 11) return 30;
+      return isJalaliLeap(jy) ? 30 : 29;
+    }
+
+    function isoToJalaliParts(iso) {
+      const [gy, gm, gd] = String(iso).split('-').map(Number);
+      return gregorianToJalali(gy, gm, gd);
+    }
+
+    function jalaliPartsToIso(jy, jm, jd) {
+      const { gy, gm, gd } = jalaliToGregorian(jy, jm, jd);
+      return `${gy}-${String(gm).padStart(2, '0')}-${String(gd).padStart(2, '0')}`;
+    }
+
+    function formatShamsiFull(iso) {
+      if (!iso) return '';
+      const [gy, gm, gd] = iso.split('-').map(Number);
+      const dt = new Date(gy, gm - 1, gd, 12, 0, 0);
+      const wd = PERSIAN_WEEKDAYS[dt.getDay()];
+      const { jy, jm, jd } = gregorianToJalali(gy, gm, gd);
+      return `${wd} ${faDigits(jd)} ${JALALI_MONTHS[jm - 1]} ${faDigits(jy)}`;
+    }
+
+    function formatShamsiShort(iso) {
+      if (!iso) return '';
+      const { jm, jd } = isoToJalaliParts(iso);
+      return `${faDigits(jd)} ${JALALI_MONTHS[jm - 1]}`;
+    }
+
+    function formatSmartDateLabel(iso) {
+      if (!iso) return '';
+      const today = new Date();
+      const t0 = toISODate(today);
+      const d1 = new Date(today); d1.setDate(d1.getDate() + 1);
+      const d2 = new Date(today); d2.setDate(d2.getDate() + 2);
+      if (iso === t0) return 'امروز';
+      if (iso === toISODate(d1)) return 'فردا';
+      if (iso === toISODate(d2)) return 'پس‌فردا';
+      const [gy, gm, gd] = iso.split('-').map(Number);
+      const dt = new Date(gy, gm - 1, gd, 12, 0, 0);
+      const wd = PERSIAN_WEEKDAYS[dt.getDay()];
+      return `${wd} ${formatShamsiShort(iso)}`;
+    }
+
+    // =========================================================
+    // 2. BESPOKE 512x512 PNG LOGO & iOS HOME SCREEN ICON ENGINE
+    // =========================================================
+    let generatedLogoDataUrl = '';
+
+    function generateLuxuryLogoIcon() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      // Opaque deep cobalt-navy gradient background (no black borders on iOS)
+      const bg = ctx.createLinearGradient(0, 0, 512, 512);
+      bg.addColorStop(0, '#1e3a8a');
+      bg.addColorStop(0.55, '#111f4d');
+      bg.addColorStop(1, '#080d1e');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Subtle concentric arch glow rings
+      ctx.strokeStyle = 'rgba(96, 165, 250, 0.14)';
+      ctx.lineWidth = 4;
+      for (let r = 135; r <= 220; r += 38) {
+        ctx.beginPath();
+        ctx.arc(256, 310, r, Math.PI, 0, false);
+        ctx.stroke();
+      }
+
+      // Main luminous cobalt-cyan geometric arch
+      const archGrad = ctx.createLinearGradient(256, 76, 256, 385);
+      archGrad.addColorStop(0, '#93c5fd');
+      archGrad.addColorStop(0.5, '#38bdf8');
+      archGrad.addColorStop(1, '#2563eb');
+      ctx.fillStyle = archGrad;
+
+      ctx.beginPath();
+      ctx.moveTo(256, 86);
+      ctx.bezierCurveTo(160, 158, 114, 250, 114, 378);
+      ctx.lineTo(166, 378);
+      ctx.bezierCurveTo(166, 274, 198, 196, 256, 148);
+      ctx.bezierCurveTo(314, 196, 346, 274, 346, 378);
+      ctx.lineTo(398, 378);
+      ctx.bezierCurveTo(398, 250, 352, 158, 256, 86);
+      ctx.closePath();
+      ctx.fill();
+
+      // Warm-gold minimalist checkmark spark inside arch
+      const goldGrad = ctx.createLinearGradient(190, 220, 330, 360);
+      goldGrad.addColorStop(0, '#fef08a');
+      goldGrad.addColorStop(1, '#f59e0b');
+      ctx.strokeStyle = goldGrad;
+      ctx.lineWidth = 30;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(202, 306);
+      ctx.lineTo(242, 346);
+      ctx.lineTo(324, 250);
+      ctx.stroke();
+
+      // Glowing gold bottom bell-clapper spark dot
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(256, 424, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      generatedLogoDataUrl = canvas.toDataURL('image/png');
+
+      // Assign to iOS apple-touch-icon, favicon, and settings preview
+      document.getElementById('appleTouchIcon').href = generatedLogoDataUrl;
+      document.getElementById('faviconIcon').href = generatedLogoDataUrl;
+      const preview = document.getElementById('logoPreviewImg');
+      if (preview) preview.src = generatedLogoDataUrl;
+
+      // Dynamic Blob Web App Manifest
+      try {
+        const manifest = {
+          name: 'یادم نره - دستیار هوشمند کارها',
+          short_name: 'یادم نره',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#080d1e',
+          theme_color: '#1e3a8a',
+          icons: [{ src: generatedLogoDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        document.getElementById('pwaManifest').href = URL.createObjectURL(blob);
+      } catch (e) {}
+    }
+
+    function downloadLogoPng() {
+      if (!generatedLogoDataUrl) return;
+      const a = document.createElement('a');
+      a.href = generatedLogoDataUrl;
+      a.download = 'yadam-nare-logo-512.png';
+      a.click();
+      toast('فایل PNG لوگو دانلود شد');
+    }
+
+    // =========================================================
+    // 3. STATE & ZERO-DATA-LOSS MIGRATION
+    // =========================================================
+    const TASKS_KEY = 'yadam_nare_tasks';
+    const SETTINGS_KEY = 'yadam_nare_settings';
+    const API_KEY_STORE = 'yadam_nare_api_key';
 
     let tasks = [];
     let settings = {
@@ -741,7 +1032,8 @@
       apiKey: '',
       activeModel: '',
       discoveredModels: [],
-      shortcutName: 'SetTaskAlarm',
+      alarmShortcutName: 'SetTaskAlarm',
+      reminderShortcutName: 'SetTaskReminder',
       nagInterval: 10,
       soundEnabled: true
     };
@@ -764,90 +1056,202 @@
     let alarmInterval = null;
 
     // =========================================================
-    // 2. INITIALIZATION
+    // 4. INITIALIZATION
     // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
-      loadData();
+      generateLuxuryLogoIcon();
+      loadAndMigrateData();
       applyTheme(settings.theme);
-      renderHeaderJalali();
+      initJalaliDropdowns();
+      renderTodayPill();
       switchTab('home');
 
-      // Unlock iOS Web Audio on first tap
       document.addEventListener('touchstart', unlockAudio, { once: true });
       document.addEventListener('click', unlockAudio, { once: true });
 
-      // Background Nag Check every 10 seconds
       setInterval(() => {
         renderAll();
         checkNagTasks();
       }, 10000);
     });
 
-    function loadData() {
+    function loadAndMigrateData() {
+      // 1) Load settings
       try {
         const s = localStorage.getItem(SETTINGS_KEY);
         if (s) settings = { ...settings, ...JSON.parse(s) };
       } catch (e) {}
 
+      // Also check standalone api key store
+      try {
+        const k = localStorage.getItem(API_KEY_STORE);
+        if (k && !settings.apiKey) settings.apiKey = cleanApiKey(k);
+      } catch (e) {}
+
+      // 2) Load tasks
+      let loadedTasks = null;
       try {
         const t = localStorage.getItem(TASKS_KEY);
-        if (t !== null) {
-          tasks = JSON.parse(t);
-        } else {
-          tasks = createSampleTasks();
-          saveTasks();
+        if (t !== null) loadedTasks = JSON.parse(t);
+      } catch (e) {}
+
+      // 3) Zero-Data-Loss Migration: scan ALL localStorage keys for earlier versions (without deleting old keys!)
+      if (!Array.isArray(loadedTasks) || !settings.apiKey) {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || key === TASKS_KEY || key === SETTINGS_KEY) continue;
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+
+          // Plain string API key?
+          if (!settings.apiKey && /^AIza[A-Za-z0-9_-]{20,}$/.test(raw.trim())) {
+            settings.apiKey = raw.trim();
+            continue;
+          }
+
+          try {
+            const parsed = JSON.parse(raw);
+            // Earlier settings object?
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+              if (!settings.apiKey && typeof parsed.apiKey === 'string' && parsed.apiKey.trim()) {
+                settings.apiKey = cleanApiKey(parsed.apiKey);
+              }
+              if (!settings.activeModel && parsed.activeModel) settings.activeModel = parsed.activeModel;
+              if (parsed.shortcutName && settings.alarmShortcutName === 'SetTaskAlarm') {
+                settings.alarmShortcutName = parsed.shortcutName;
+              }
+            }
+            // Earlier task array?
+            if (!Array.isArray(loadedTasks) && Array.isArray(parsed) && parsed.length > 0 && parsed[0] && typeof parsed[0].title === 'string') {
+              loadedTasks = parsed.map(normalizeTask);
+            }
+          } catch (e) {}
         }
-      } catch (e) {
+      }
+
+      if (Array.isArray(loadedTasks)) {
+        tasks = loadedTasks.map(normalizeTask);
+      } else {
         tasks = createSampleTasks();
       }
+
+      saveTasks();
+      saveSettingsStore();
+    }
+
+    function normalizeTask(t) {
+      return {
+        id: t.id || uid(),
+        title: String(t.title || 'کار جدید'),
+        date: t.date || toISODate(new Date()),
+        time: t.time || '12:00',
+        priority: ['normal', 'important', 'critical'].includes(t.priority) ? t.priority : 'important',
+        nagEnabled: t.nagEnabled !== false && t.nagMode !== false,
+        nagMinutes: Number(t.nagMinutes || settings.nagInterval || 10),
+        setAlarm: Boolean(t.setAlarm || t.needsAlert || t.priority === 'critical'),
+        notes: String(t.notes || ''),
+        completed: Boolean(t.completed),
+        completedAt: t.completedAt || null,
+        lastNaggedAt: t.lastNaggedAt || 0,
+        createdAt: t.createdAt || Date.now()
+      };
     }
 
     function createSampleTasks() {
       const now = new Date();
       const in2h = new Date(now.getTime() + 120 * 60000);
-      const tomorrow = new Date(now);
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      tomorrow.setHours(17, 0, 0, 0);
+      const in5d = new Date(now);
+      in5d.setDate(in5d.getDate() + 5);
+      in5d.setHours(21, 0, 0, 0);
 
       return [
-        {
-          id: uid(),
+        normalizeTask({
           title: 'پیگیری قرارداد و ارسال پیش‌فاکتور',
           date: toISODate(in2h),
           time: toHHMM(in2h),
           priority: 'critical',
           nagEnabled: true,
-          nagMinutes: 10,
           setAlarm: true,
-          notes: 'حتماً قبل از پایان ساعت اداری ارسال بشه.',
-          completed: false,
-          lastNaggedAt: 0,
-          createdAt: Date.now()
-        },
-        {
-          id: uid(),
-          title: 'هماهنگی جلسه فردا عصر',
-          date: toISODate(tomorrow),
-          time: '17:00',
+          notes: 'زیر ۲۴ ساعت ← مستقیم در ساعت آیفون کوک می‌شه.'
+        }),
+        normalizeTask({
+          title: 'تمدید بیمه و هماهنگی جلسه هفته آینده',
+          date: toISODate(in5d),
+          time: '21:00',
           priority: 'important',
           nagEnabled: true,
-          nagMinutes: 10,
-          setAlarm: false,
-          notes: '',
-          completed: false,
-          lastNaggedAt: 0,
-          createdAt: Date.now() - 3600000
-        }
+          notes: 'بالای ۲۴ ساعت ← خودکار در یادآور (Reminders) آیفون ثبت می‌شه.'
+        })
       ];
     }
 
     function saveTasks() { localStorage.setItem(TASKS_KEY, JSON.stringify(tasks)); }
-    function saveSettingsStore() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+    function saveSettingsStore() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      if (settings.apiKey) localStorage.setItem(API_KEY_STORE, settings.apiKey);
+    }
     function uid() { return 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
     function cleanApiKey(k) { return String(k || '').trim().replace(/\s+/g, ''); }
 
     // =========================================================
-    // 3. THEME & NAVIGATION
+    // 5. SMART <=24H vs >24H APPLE SHORTCUTS ROUTING
+    // =========================================================
+    function isWithin24Hours(dateISO, timeHHMM) {
+      const targetTs = getDueTs({ date: dateISO, time: timeHHMM });
+      const diff = targetTs - Date.now();
+      return diff <= 24 * 60 * 60 * 1000;
+    }
+
+    function triggerSmartShortcut(task) {
+      const within24 = isWithin24Hours(task.date, task.time);
+      if (within24) {
+        const name = (settings.alarmShortcutName || 'SetTaskAlarm').trim();
+        const payload = `${task.time}|${task.title}`;
+        window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(payload)}`;
+      } else {
+        const name = (settings.reminderShortcutName || 'SetTaskReminder').trim();
+        const payload = `${task.date} ${task.time}|${task.title}`;
+        window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(payload)}`;
+      }
+    }
+
+    function getSmartBtnConfig(task) {
+      const within24 = isWithin24Hours(task.date, task.time);
+      if (within24) {
+        return {
+          within24: true,
+          label: `کوک آلارم ساعت آیفون (${faDigits(task.time)})`,
+          shortLabel: `آلارم ساعت (${faDigits(task.time)})`,
+          cls: 'bg-gradient-to-l from-amber-500 to-amber-400 text-slate-950 shadow-amber-500/25',
+          chipCls: 'bg-amber-500/15 border border-amber-500/35 text-amber-600 dark:text-amber-300'
+        };
+      }
+      return {
+        within24: false,
+        label: `ثبت در یادآور آیفون (${formatShamsiShort(task.date)})`,
+        shortLabel: `یادآور (${formatShamsiShort(task.date)})`,
+        cls: 'bg-gradient-to-l from-cyan-500 to-blue-500 text-white shadow-cyan-500/25',
+        chipCls: 'bg-cyan-500/15 border border-cyan-500/35 text-cyan-600 dark:text-cyan-300'
+      };
+    }
+
+    function testAlarmShortcut() {
+      const d = new Date(Date.now() + 5 * 60000);
+      const name = (settings.alarmShortcutName || 'SetTaskAlarm').trim();
+      const payload = `${toHHMM(d)}|تست آلارم یادم نره`;
+      window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(payload)}`;
+    }
+
+    function testReminderShortcut() {
+      const d = new Date();
+      d.setDate(d.getDate() + 3);
+      const name = (settings.reminderShortcutName || 'SetTaskReminder').trim();
+      const payload = `${toISODate(d)} 18:00|تست یادآور چند روز بعد یادم نره`;
+      window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(payload)}`;
+    }
+
+    // =========================================================
+    // 6. THEME, NAVIGATION & ZERO-DATA-LOSS FORCE UPDATE
     // =========================================================
     function applyTheme(mode) {
       settings.theme = mode;
@@ -874,9 +1278,9 @@
 
       const meta = {
         home: ['داشبورد', 'خلاصه امروز؛ ببین کجا باید پیگیری کنی.'],
-        tasks: ['کارها و یادآورها', 'مدیریت، تعویق سریع و اتصال به ساعت آیفون.'],
+        tasks: ['کارها و یادآورها', 'مدیریت، تعویق سریع و اتصال هوشمند به آیفون.'],
         voice: ['ثبت ویس هوشمند', 'پشت فرمون فقط بگو؛ هوش مصنوعی ثبت می‌کنه.'],
-        more: ['تنظیمات و بیشتر', 'کلید جمینای، شورتکات آیفون و پشتیبان‌گیری.']
+        more: ['تنظیمات و بیشتر', 'کلید جمینای، شورتکات‌ها، لوگو و بروزرسانی.']
       };
       document.getElementById('heroTitle').textContent = meta[tab][0];
       document.getElementById('heroSubtitle').textContent = meta[tab][1];
@@ -896,8 +1300,22 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    async function forceAppUpdate() {
+      toast('در حال دریافت آخرین نسخه بدون پاک شدن کارها...');
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (e) {}
+      // Keep localStorage 100% intact and force fresh fetch from GitHub Pages
+      setTimeout(() => {
+        window.location.replace(window.location.pathname + '?v=' + Date.now());
+      }, 350);
+    }
+
     // =========================================================
-    // 4. PERSIAN & DATE HELPERS
+    // 7. HELPERS
     // =========================================================
     function faDigits(v) {
       const m = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
@@ -915,26 +1333,93 @@
       const [hh, mm] = (task.time || '23:59').split(':').map(Number);
       return new Date(y, m - 1, d, hh, mm, 0).getTime();
     }
-    function formatJalali(iso) {
-      if (!iso) return '';
-      const [y, m, d] = iso.split('-').map(Number);
-      const dt = new Date(y, m - 1, d, 12, 0, 0);
-      const today = toISODate(new Date());
-      const tom = new Date(); tom.setDate(tom.getDate() + 1);
-      if (iso === today) return 'امروز';
-      if (iso === toISODate(tom)) return 'فردا';
-      return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long' }).format(dt);
-    }
-    function renderHeaderJalali() {
-      const s = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-      document.getElementById('todayJalaliChip').textContent = s;
+    function renderTodayPill() {
+      document.getElementById('todayJalaliPill').textContent = formatShamsiFull(toISODate(new Date()));
     }
     function escapeHtml(s) {
       return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
     // =========================================================
-    // 5. BULLETPROOF GEMINI API + AUTO MODEL DISCOVERY
+    // 8. JALALI PICKER IN ADD/EDIT MODAL
+    // =========================================================
+    function initJalaliDropdowns() {
+      const mSel = document.getElementById('fJMonth');
+      mSel.innerHTML = JALALI_MONTHS.map((name, idx) => `<option value="${idx + 1}">${name}</option>`).join('');
+
+      const todayJ = isoToJalaliParts(toISODate(new Date()));
+      const ySel = document.getElementById('fJYear');
+      let yOpts = '';
+      for (let y = todayJ.jy - 1; y <= todayJ.jy + 4; y++) {
+        yOpts += `<option value="${y}">${faDigits(y)}</option>`;
+      }
+      ySel.innerHTML = yOpts;
+      setJalaliDropdownsFromIso(toISODate(new Date()));
+    }
+
+    function refreshJalaliDayOptions(preferredDay = null) {
+      const jy = Number(document.getElementById('fJYear').value);
+      const jm = Number(document.getElementById('fJMonth').value);
+      const dSel = document.getElementById('fJDay');
+      const curDay = preferredDay !== null ? preferredDay : Number(dSel.value || 1);
+      const maxD = jalaliMonthLength(jy, jm);
+      let opts = '';
+      for (let d = 1; d <= maxD; d++) {
+        opts += `<option value="${d}">${faDigits(d)}</option>`;
+      }
+      dSel.innerHTML = opts;
+      dSel.value = String(Math.min(curDay, maxD));
+    }
+
+    function setJalaliDropdownsFromIso(iso) {
+      const { jy, jm, jd } = isoToJalaliParts(iso);
+      const ySel = document.getElementById('fJYear');
+      if (![...ySel.options].some(o => Number(o.value) === jy)) {
+        const opt = document.createElement('option');
+        opt.value = jy; opt.textContent = faDigits(jy);
+        ySel.appendChild(opt);
+      }
+      ySel.value = String(jy);
+      document.getElementById('fJMonth').value = String(jm);
+      refreshJalaliDayOptions(jd);
+      updateFormRoutingBanner();
+    }
+
+    function getSelectedFormIsoDate() {
+      const jy = Number(document.getElementById('fJYear').value);
+      const jm = Number(document.getElementById('fJMonth').value);
+      const jd = Number(document.getElementById('fJDay').value);
+      return jalaliPartsToIso(jy, jm, jd);
+    }
+
+    function applyQuickJalaliOffset(daysOffset) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      setJalaliDropdownsFromIso(toISODate(d));
+    }
+
+    function setFormTime(hhmm) {
+      document.getElementById('fTime').value = hhmm;
+      updateFormRoutingBanner();
+    }
+
+    function updateFormRoutingBanner() {
+      const banner = document.getElementById('formRoutingBanner');
+      const iso = getSelectedFormIsoDate();
+      const time = document.getElementById('fTime').value || '12:00';
+      const within24 = isWithin24Hours(iso, time);
+
+      if (within24) {
+        banner.className = 'rounded-2xl px-3.5 py-2.5 text-[11px] font-bold flex items-center gap-2 bg-amber-500/15 border border-amber-500/35 text-amber-600 dark:text-amber-300';
+        banner.innerHTML = `<span>⏰</span><span>زیر ۲۴ ساعت ← کوک آلارم در ساعت آیفون (Clock)</span>`;
+      } else {
+        banner.className = 'rounded-2xl px-3.5 py-2.5 text-[11px] font-bold flex items-center gap-2 bg-cyan-500/15 border border-cyan-500/35 text-cyan-600 dark:text-cyan-300';
+        banner.innerHTML = `<span>📅</span><span>بالای ۲۴ ساعت ← ثبت در یادآور آیفون (Reminders)</span>`;
+      }
+    }
+
+    // =========================================================
+    // 9. GEMINI API + AUTO MODEL DISCOVERY (DIRECT FETCH)
     // =========================================================
     function showApiStatus(type, htmlMsg) {
       const box = document.getElementById('apiStatusBox');
@@ -969,7 +1454,6 @@
     }
 
     function rankGeminiModels(rawModels) {
-      // Filter models supporting generateContent
       const compatible = (rawModels || [])
         .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
         .map(m => String(m.name || '').replace(/^models\//, ''))
@@ -982,12 +1466,11 @@
         const l = id.toLowerCase();
         if (isExcluded(l)) return 900;
         if (l.includes('gemini-2.5-flash') && !l.includes('preview') && !l.includes('lite')) return 10;
-        if (l.includes('gemini-2.5-flash') && l.includes('lite')) return 20;
-        if (l.includes('gemini-2.5-flash')) return 25;
-        if (l.includes('gemini-3-flash')) return 30;
-        if (l.includes('gemini-2.0-flash') && !l.includes('lite')) return 40;
-        if (l.includes('gemini-2.0-flash')) return 45;
-        if (l.includes('flash')) return 60;
+        if (l.includes('gemini-2.5-flash')) return 20;
+        if (l.includes('gemini-2.0-flash') && !l.includes('lite')) return 30;
+        if (l.includes('gemini-2.0-flash')) return 35;
+        if (l.includes('flash-latest')) return 40;
+        if (l.includes('flash')) return 50;
         return 100;
       };
 
@@ -998,36 +1481,24 @@
 
     async function discoverAndTestGemini(rawKey) {
       const apiKey = cleanApiKey(rawKey);
-      if (!apiKey) {
-        return { ok: false, error: 'لطفاً ابتدا کلید API جمینای را وارد کنید.' };
-      }
+      if (!apiKey) return { ok: false, error: 'لطفاً ابتدا کلید API جمینای را وارد کنید.' };
 
-      // Step A: GET /v1beta/models (NO custom headers to avoid iOS Safari CORS preflight)
       let listRes, listData;
       try {
         listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
       } catch (err) {
         return { ok: false, error: `خطای شبکه یا VPN: ${err.message}` };
       }
-
-      try {
-        listData = await listRes.json();
-      } catch (e) {
-        listData = null;
-      }
+      try { listData = await listRes.json(); } catch (e) { listData = null; }
 
       if (!listRes.ok) {
-        const msg = listData?.error?.message || listRes.statusText || 'خطای نامشخص از سرور گوگل';
+        const msg = listData?.error?.message || listRes.statusText || 'خطای نامشخص از گوگل';
         return { ok: false, error: `کد خطا ${listRes.status}: ${msg}` };
       }
 
-      // Step B: Filter & rank compatible Gemini models
       const candidates = rankGeminiModels(listData?.models || []);
-      if (candidates.length === 0) {
-        return { ok: false, error: 'هیچ مدل سازگار با generateContent در این اکانت پیدا نشد.' };
-      }
+      if (candidates.length === 0) return { ok: false, error: 'هیچ مدل سازگار با generateContent پیدا نشد.' };
 
-      // Step C: Verify candidates in priority order with minimal POST ping
       let lastErr = '';
       for (const modelId of candidates.slice(0, 6)) {
         try {
@@ -1039,10 +1510,8 @@
               body: JSON.stringify({ contents: [{ parts: [{ text: 'سلام' }] }] })
             }
           );
-
           let pingData = null;
           try { pingData = await pingRes.json(); } catch (e) {}
-
           if (pingRes.ok) {
             settings.apiKey = apiKey;
             settings.activeModel = modelId;
@@ -1050,15 +1519,13 @@
             saveSettingsStore();
             return { ok: true, modelId, candidates };
           } else {
-            const errMsg = pingData?.error?.message || pingRes.statusText;
-            lastErr = `مدل ${modelId} ← کد ${pingRes.status}: ${errMsg}`;
+            lastErr = `مدل ${modelId} ← کد ${pingRes.status}: ${pingData?.error?.message || pingRes.statusText}`;
           }
         } catch (err) {
           return { ok: false, error: `خطای شبکه یا VPN: ${err.message}` };
         }
       }
-
-      return { ok: false, error: lastErr || 'تست همه مدل‌های کشف‌شده ناموفق بود.' };
+      return { ok: false, error: lastErr || 'تست مدل‌ها ناموفق بود.' };
     }
 
     async function handleTestGeminiClick() {
@@ -1067,7 +1534,7 @@
       const btn = document.getElementById('btnTestGemini');
       btn.disabled = true;
       btn.textContent = 'در حال بررسی...';
-      showApiStatus('info', 'در حال دریافت لیست مدل‌های فعال از سرور گوگل...');
+      showApiStatus('info', 'در حال دریافت لیست مدل‌های فعال از گوگل...');
 
       const result = await discoverAndTestGemini(key);
       btn.disabled = false;
@@ -1083,7 +1550,7 @@
     }
 
     // =========================================================
-    // 6. RENDER DASHBOARD & TASK LISTS
+    // 10. RENDER DASHBOARD & TASKS
     // =========================================================
     function renderAll() {
       const nowTs = Date.now();
@@ -1092,9 +1559,8 @@
 
       const openTasks = tasks.filter(t => !t.completed).sort((a, b) => getDueTs(a) - getDueTs(b));
       const doneTasks = tasks.filter(t => t.completed);
-      const overdueTasks = openTasks.filter(t => getDueTs(t) < nowTs);
+      const near24Tasks = openTasks.filter(t => isWithin24Hours(t.date, t.time));
       const todayPending = openTasks.filter(t => t.date <= todayISO);
-      const alarmTasks = openTasks.filter(t => t.setAlarm || t.priority === 'critical');
 
       // Gold Badge on Tasks Tab
       const badgeEl = document.getElementById('tasksBadge');
@@ -1105,45 +1571,51 @@
         badgeEl.classList.add('hidden');
       }
 
-      // Progress Rings
+      // Ring 1: 7-Day Completed
       const weekAll = tasks.filter(t => (t.createdAt || nowTs) >= sevenDaysAgo);
       const weekDone = weekAll.filter(t => t.completed);
       const pctWeek = weekAll.length ? Math.round((weekDone.length / weekAll.length) * 100) : 0;
 
-      const critAll = tasks.filter(t => t.priority === 'critical' || t.setAlarm);
-      const critDone = critAll.filter(t => t.completed);
-      const pctCrit = critAll.length ? Math.round((critDone.length / critAll.length) * 100) : 0;
+      // Ring 2: Today's Progress
+      const todayAll = tasks.filter(t => t.date === todayISO);
+      const todayDone = todayAll.filter(t => t.completed);
+      const pctToday = todayAll.length ? Math.round((todayDone.length / todayAll.length) * 100) : 0;
 
       const C = 251.32;
       document.getElementById('ringWeekly').style.strokeDashoffset = C - (C * pctWeek) / 100;
       document.getElementById('pctWeekly').textContent = `${faDigits(pctWeek)}٪`;
-      document.getElementById('ringCritical').style.strokeDashoffset = C - (C * pctCrit) / 100;
-      document.getElementById('pctCritical').textContent = `${faDigits(pctCrit)}٪`;
+      document.getElementById('ringToday').style.strokeDashoffset = C - (C * pctToday) / 100;
+      document.getElementById('pctToday').textContent = `${faDigits(pctToday)}٪`;
 
       // 3 Stat Cards
       document.getElementById('statOpen').textContent = faDigits(openTasks.length);
-      document.getElementById('statAlarm').textContent = faDigits(alarmTasks.length);
+      document.getElementById('statNear24').textContent = faDigits(near24Tasks.length);
       document.getElementById('statDone').textContent = faDigits(doneTasks.length);
 
-      // Focus Card ("کار بعدی چیه؟")
+      // Focus Card ("مهم‌ترین کار الان")
       const focusWrap = document.getElementById('focusCardWrap');
       if (openTasks.length > 0) {
         const nextTask = openTasks[0];
         const isOver = getDueTs(nextTask) < nowTs;
+        const smartCfg = getSmartBtnConfig(nextTask);
         focusWrap.classList.remove('hidden');
         document.getElementById('focusTitle').textContent = nextTask.title;
-        document.getElementById('focusMeta').textContent = `${formatJalali(nextTask.date)} • ساعت ${faDigits(nextTask.time)}${nextTask.nagEnabled ? ' • سماجت فعال' : ''}`;
+        document.getElementById('focusMeta').textContent = `${formatSmartDateLabel(nextTask.date)} • ساعت ${faDigits(nextTask.time)}${nextTask.nagEnabled ? ' • سماجت فعال' : ''}`;
         const fBadge = document.getElementById('focusBadge');
-        fBadge.textContent = isOver ? 'عقب‌افتاده' : nextTask.priority === 'critical' ? 'حیاتی' : 'در پیش';
+        fBadge.textContent = isOver ? `عقب‌افتاده از ${formatShamsiShort(nextTask.date)}` : nextTask.priority === 'critical' ? 'حیاتی' : 'در پیش';
         fBadge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-bold ${isOver ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/15 text-amber-500'}`;
-        document.getElementById('focusDoneBtn').onclick = () => completeTask(nextTask.id);
+
+        bindHoldAction(document.getElementById('focusHoldBtn'), () => completeTask(nextTask.id));
         document.getElementById('focusSnoozeBtn').onclick = () => quickSnoozeTask(nextTask.id, '10m');
-        document.getElementById('focusAlarmBtn').onclick = () => fireAppleShortcut(nextTask.time, nextTask.title);
+        const smartBtn = document.getElementById('focusSmartAlertBtn');
+        smartBtn.textContent = smartCfg.shortLabel;
+        smartBtn.className = `h-10 rounded-xl text-xs font-extrabold active:scale-95 transition px-2 truncate shadow-md ${smartCfg.cls}`;
+        smartBtn.onclick = () => triggerSmartShortcut(nextTask);
       } else {
         focusWrap.classList.add('hidden');
       }
 
-      // Home: Today Reminders
+      // Home: Today's Reminders
       const todayEl = document.getElementById('homeTodayList');
       if (todayPending.length === 0) {
         todayEl.innerHTML = `<p class="text-xs dark:text-slate-400 text-slate-500 py-2">برای امروز یادآوری نیست.</p>`;
@@ -1154,9 +1626,9 @@
             <div onclick="openDetailSheet('${t.id}')" class="flex items-center justify-between gap-3 py-2.5 border-b last:border-0 dark:border-white/5 border-slate-200/70 cursor-pointer active:opacity-75">
               <div class="min-w-0">
                 <p class="text-[13px] font-bold dark:text-white text-slate-800 truncate">${escapeHtml(t.title)}</p>
-                <p class="text-[11px] dark:text-slate-400 text-slate-500 mt-0.5">${formatJalali(t.date)} • ساعت ${faDigits(t.time)}</p>
+                <p class="text-[11px] dark:text-slate-400 text-slate-500 mt-0.5">${formatSmartDateLabel(t.date)} • ساعت ${faDigits(t.time)}</p>
               </div>
-              <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold ${isOver ? 'bg-rose-500/15 text-rose-500' : t.priority === 'critical' ? 'bg-amber-500/15 text-amber-500' : 'bg-emerald-500/15 text-emerald-500'}">
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold ${isOver ? 'bg-rose-500/15 text-rose-500' : t.priority === 'critical' ? 'bg-amber-500/15 text-amber-500' : 'bg-emerald-500/15 text-emerald-500'}">
                 ${isOver ? 'عقب‌افتاده' : t.priority === 'critical' ? 'آلارم' : 'فعال'}
               </span>
             </div>
@@ -1164,7 +1636,6 @@
         }).join('');
       }
 
-      // Tasks View
       renderTasksView(nowTs, todayISO);
     }
 
@@ -1174,7 +1645,7 @@
     }
 
     function renderTasksView(nowTs, todayISO) {
-      ['all', 'today', 'overdue', 'done'].forEach(f => {
+      ['all', 'today', 'future', 'overdue', 'done'].forEach(f => {
         const el = document.getElementById(`filter-${f}`);
         if (f === taskFilter) {
           el.className = 'filter-chip px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap bg-blue-600 text-white shadow-md shadow-blue-600/25';
@@ -1186,6 +1657,7 @@
       let list = [...tasks];
       if (taskFilter === 'all') list = list.filter(t => !t.completed);
       else if (taskFilter === 'today') list = list.filter(t => !t.completed && t.date <= todayISO);
+      else if (taskFilter === 'future') list = list.filter(t => !t.completed && t.date > todayISO);
       else if (taskFilter === 'overdue') list = list.filter(t => !t.completed && getDueTs(t) < nowTs);
       else if (taskFilter === 'done') list = list.filter(t => t.completed);
 
@@ -1201,26 +1673,25 @@
 
     function renderTaskGlassCard(t, nowTs) {
       const isOver = !t.completed && getDueTs(t) < nowTs;
-      const statusText = t.completed ? 'انجام شد' : isOver ? 'عقب‌افتاده' : (t.priority === 'critical' || t.setAlarm) ? 'حیاتی' : 'فعال';
+      const smartCfg = getSmartBtnConfig(t);
+      const stripe = t.priority === 'critical' ? 'border-r-4 border-r-rose-500' : t.priority === 'important' ? 'border-r-4 border-r-amber-400' : 'border-r-4 border-r-blue-500';
+      const statusText = t.completed ? 'انجام شد' : isOver ? `عقب‌افتاده از ${formatShamsiShort(t.date)}` : (t.priority === 'critical' ? 'حیاتی' : t.priority === 'important' ? 'مهم' : 'معمولی');
       const statusClass = t.completed
         ? 'bg-slate-500/15 dark:text-slate-400 text-slate-500'
         : isOver
           ? 'bg-rose-500/15 text-rose-500 dark:text-rose-400'
-          : (t.priority === 'critical' || t.setAlarm)
-            ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-            : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+          : t.priority === 'critical'
+            ? 'bg-rose-500/15 text-rose-500 dark:text-rose-400'
+            : t.priority === 'important'
+              ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+              : 'bg-blue-500/15 text-blue-500 dark:text-blue-400';
 
       return `
-        <div class="glass-card p-4 space-y-3 ${t.completed ? 'opacity-65' : ''}">
+        <div class="glass-card p-4 space-y-3 ${stripe} ${t.completed ? 'opacity-65' : ''}">
           <div onclick="openDetailSheet('${t.id}')" class="flex items-start justify-between gap-3 cursor-pointer">
-            <div class="flex items-start gap-3 min-w-0">
-              <button onclick="event.stopPropagation(); toggleTaskComplete('${t.id}')" aria-label="تیک انجام" class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${t.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'dark:border-slate-500 border-slate-300'}">
-                ${t.completed ? '✓' : ''}
-              </button>
-              <div class="min-w-0">
-                <p class="text-[14px] font-bold dark:text-white text-slate-800 ${t.completed ? 'line-through' : ''}">${escapeHtml(t.title)}</p>
-                <p class="text-[11px] dark:text-slate-400 text-slate-500 mt-0.5">${formatJalali(t.date)} • ساعت ${faDigits(t.time)}${t.nagEnabled ? ' • سماجت' : ''}</p>
-              </div>
+            <div class="min-w-0">
+              <p class="text-[14px] font-bold dark:text-white text-slate-800 ${t.completed ? 'line-through' : ''}">${escapeHtml(t.title)}</p>
+              <p class="text-[11px] dark:text-slate-400 text-slate-500 mt-1">${formatSmartDateLabel(t.date)} • ساعت ${faDigits(t.time)}${t.nagEnabled ? ' • سماجت' : ''}</p>
             </div>
             <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold ${statusClass}">${statusText}</span>
           </div>
@@ -1228,28 +1699,29 @@
           ${!t.completed ? `
           <div class="flex items-center justify-between gap-1.5 pt-2 border-t dark:border-white/5 border-slate-200/70">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <button onclick="quickSnoozeTask('${t.id}','10m')" class="px-2.5 py-1.5 rounded-xl dark:bg-white/5 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600 active:scale-95 whitespace-nowrap">+۱۰ دقیقه</button>
-              <button onclick="quickSnoozeTask('${t.id}','1h')" class="px-2.5 py-1.5 rounded-xl dark:bg-white/5 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600 active:scale-95 whitespace-nowrap">+۱ ساعت</button>
-              <button onclick="quickSnoozeTask('${t.id}','tomorrow')" class="px-2.5 py-1.5 rounded-xl dark:bg-white/5 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600 active:scale-95 whitespace-nowrap">فردا صبح</button>
+              <button onclick="quickSnoozeTask('${t.id}','10m')" class="px-2.5 py-1.5 rounded-xl dark:bg-white/5 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600 active:scale-95 whitespace-nowrap">+۱۰د</button>
+              <button onclick="quickSnoozeTask('${t.id}','1h')" class="px-2.5 py-1.5 rounded-xl dark:bg-white/5 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600 active:scale-95 whitespace-nowrap">+۱س</button>
+              <button onclick="quickSnoozeTask('${t.id}','tonight')" class="px-2.5 py-1.5 rounded-xl dark:bg-white/5 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600 active:scale-95 whitespace-nowrap">امشب ۲۱</button>
+              <button onclick="quickSnoozeTask('${t.id}','tomorrow')" class="px-2.5 py-1.5 rounded-xl dark:bg-white/5 bg-slate-100 text-[10px] font-bold dark:text-slate-300 text-slate-600 active:scale-95 whitespace-nowrap">فردا ۹</button>
             </div>
-            <button onclick="fireAppleShortcut('${t.time}', '${escapeHtml(t.title).replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-600 dark:text-amber-300 text-[10px] font-extrabold active:scale-95">آلارم آیفون</button>
+            <button onclick="triggerSmartShortcutById('${t.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[10px] font-extrabold active:scale-95 ${smartCfg.chipCls}">${smartCfg.shortLabel}</button>
           </div>
-          ` : ''}
+          ` : `
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button onclick="reopenTask('${t.id}')" class="text-[11px] font-bold text-blue-500">بازگردانی</button>
+            <button onclick="deleteTaskById('${t.id}')" class="text-[11px] font-bold text-rose-500">حذف</button>
+          </div>
+          `}
         </div>
       `;
     }
 
     // =========================================================
-    // 7. TASK ACTIONS & BOTTOM SHEETS
+    // 11. TASK ACTIONS & SHEETS
     // =========================================================
-    function toggleTaskComplete(id) {
+    function triggerSmartShortcutById(id) {
       const t = tasks.find(x => x.id === id);
-      if (!t) return;
-      t.completed = !t.completed;
-      t.completedAt = t.completed ? Date.now() : null;
-      saveTasks();
-      renderAll();
-      toast(t.completed ? 'کار انجام شد' : 'کار دوباره باز شد');
+      if (t) triggerSmartShortcut(t);
     }
 
     function completeTask(id) {
@@ -1261,6 +1733,23 @@
       if (activeNagTaskId === id) closeNagModal();
       renderAll();
       toast('کار با موفقیت انجام شد');
+    }
+
+    function reopenTask(id) {
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+      t.completed = false;
+      t.completedAt = null;
+      saveTasks();
+      renderAll();
+      toast('کار دوباره باز شد');
+    }
+
+    function deleteTaskById(id) {
+      tasks = tasks.filter(x => x.id !== id);
+      saveTasks();
+      renderAll();
+      toast('کار حذف شد');
     }
 
     function computePreset(preset) {
@@ -1286,7 +1775,7 @@
       t.lastNaggedAt = 0;
       saveTasks();
       renderAll();
-      toast(`زمان جدید: ${faDigits(t.time)}`);
+      toast(`زمان جدید: ${formatSmartDateLabel(t.date)} ساعت ${faDigits(t.time)}`);
     }
 
     function openDetailSheet(id) {
@@ -1295,13 +1784,18 @@
       selectedTaskId = id;
 
       const isOver = !t.completed && getDueTs(t) < Date.now();
+      const smartCfg = getSmartBtnConfig(t);
       const badge = document.getElementById('dsBadge');
-      badge.textContent = t.completed ? 'انجام‌شده' : isOver ? 'عقب‌افتاده' : t.priority === 'critical' ? 'حیاتی + آلارم' : t.priority === 'important' ? 'مهم' : 'معمولی';
+      badge.textContent = t.completed ? 'انجام‌شده' : isOver ? `عقب‌افتاده از ${formatShamsiShort(t.date)}` : t.priority === 'critical' ? 'حیاتی / آلارم' : t.priority === 'important' ? 'مهم' : 'معمولی';
       badge.className = `inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1.5 ${isOver ? 'bg-rose-500/15 text-rose-500' : 'bg-blue-500/15 text-blue-500'}`;
 
       document.getElementById('dsTitle').textContent = t.title;
-      document.getElementById('dsMeta').textContent = `${formatJalali(t.date)} • ساعت ${faDigits(t.time)}${t.nagEnabled ? ' • سماجت فعال' : ''}`;
+      document.getElementById('dsMeta').textContent = `${formatShamsiFull(t.date)} • ساعت ${faDigits(t.time)}${t.nagEnabled ? ' • سماجت فعال' : ''}`;
       document.getElementById('dsNotes').textContent = t.notes || '';
+
+      const smartBtn = document.getElementById('dsSmartAlertBtn');
+      smartBtn.textContent = smartCfg.label;
+      smartBtn.className = `w-full h-12 rounded-2xl text-xs font-extrabold shadow-lg active:scale-[0.98] transition ${smartCfg.cls}`;
 
       const holdBtn = document.getElementById('dsHoldBtn');
       if (t.completed) {
@@ -1317,9 +1811,7 @@
       document.getElementById('detailSheet').classList.remove('hidden');
     }
 
-    function closeDetailSheet() {
-      document.getElementById('detailSheet').classList.add('hidden');
-    }
+    function closeDetailSheet() { document.getElementById('detailSheet').classList.add('hidden'); }
 
     function bindHoldAction(btn, onDone) {
       const fill = btn.querySelector('.hold-fill');
@@ -1328,7 +1820,7 @@
         if (e.type === 'touchstart') e.preventDefault();
         clearInterval(timer); p = 0;
         timer = setInterval(() => {
-          p += 2.5;
+          p += 3.34; // ~1.5 seconds
           if (fill) fill.style.width = `${Math.min(p, 100)}%`;
           if (p >= 100) {
             clearInterval(timer);
@@ -1342,29 +1834,10 @@
       btn.ontouchstart = start; btn.ontouchend = stop; btn.ontouchcancel = stop;
     }
 
-    function snoozeSelectedTask(preset) {
-      quickSnoozeTask(selectedTaskId, preset);
-      closeDetailSheet();
-    }
-
-    function triggerShortcutForSelected() {
-      const t = tasks.find(x => x.id === selectedTaskId);
-      if (t) fireAppleShortcut(t.time, t.title);
-    }
-
-    function editSelectedTask() {
-      const id = selectedTaskId;
-      closeDetailSheet();
-      openAddEditSheet(id);
-    }
-
-    function deleteSelectedTask() {
-      tasks = tasks.filter(x => x.id !== selectedTaskId);
-      saveTasks();
-      closeDetailSheet();
-      renderAll();
-      toast('کار حذف شد');
-    }
+    function snoozeSelectedTask(preset) { quickSnoozeTask(selectedTaskId, preset); closeDetailSheet(); }
+    function triggerSmartShortcutForSelected() { triggerSmartShortcutById(selectedTaskId); }
+    function editSelectedTask() { const id = selectedTaskId; closeDetailSheet(); openAddEditSheet(id); }
+    function deleteSelectedTask() { deleteTaskById(selectedTaskId); closeDetailSheet(); }
 
     function openAddEditSheet(id = null) {
       const form = document.getElementById('taskForm');
@@ -1375,10 +1848,9 @@
         document.getElementById('formHeading').textContent = 'ویرایش کار';
         document.getElementById('fId').value = t.id;
         document.getElementById('fTitle').value = t.title;
-        document.getElementById('fDate').value = t.date;
         document.getElementById('fTime').value = t.time;
+        setJalaliDropdownsFromIso(t.date);
         document.getElementById('fNag').checked = !!t.nagEnabled;
-        document.getElementById('fNagMin').value = String(t.nagMinutes || settings.nagInterval || 10);
         document.getElementById('fNotes').value = t.notes || '';
         const r = form.querySelector(`input[name="fPriority"][value="${t.priority}"]`);
         if (r) r.checked = true;
@@ -1386,18 +1858,16 @@
         document.getElementById('formHeading').textContent = 'کار جدید';
         document.getElementById('fId').value = '';
         const d = new Date(Date.now() + 30 * 60000);
-        document.getElementById('fDate').value = toISODate(d);
         document.getElementById('fTime').value = toHHMM(d);
+        setJalaliDropdownsFromIso(toISODate(d));
         document.getElementById('fNag').checked = true;
-        document.getElementById('fNagMin').value = String(settings.nagInterval || 10);
         form.querySelector('input[name="fPriority"][value="important"]').checked = true;
       }
+      updateFormRoutingBanner();
       document.getElementById('formSheet').classList.remove('hidden');
     }
 
-    function closeFormSheet() {
-      document.getElementById('formSheet').classList.add('hidden');
-    }
+    function closeFormSheet() { document.getElementById('formSheet').classList.add('hidden'); }
 
     function saveTaskForm(e) {
       e.preventDefault();
@@ -1405,11 +1875,11 @@
       const priority = document.querySelector('input[name="fPriority"]:checked')?.value || 'normal';
       const data = {
         title: document.getElementById('fTitle').value.trim(),
-        date: document.getElementById('fDate').value,
+        date: getSelectedFormIsoDate(),
         time: document.getElementById('fTime').value,
         priority,
         nagEnabled: document.getElementById('fNag').checked,
-        nagMinutes: Number(document.getElementById('fNagMin').value || 10),
+        nagMinutes: settings.nagInterval || 10,
         setAlarm: priority === 'critical',
         notes: document.getElementById('fNotes').value.trim()
       };
@@ -1419,44 +1889,26 @@
         const idx = tasks.findIndex(x => x.id === id);
         if (idx !== -1) tasks[idx] = { ...tasks[idx], ...data, lastNaggedAt: 0 };
       } else {
-        tasks.unshift({ id: uid(), ...data, completed: false, lastNaggedAt: 0, createdAt: Date.now() });
+        tasks.unshift(normalizeTask(data));
       }
       saveTasks();
       closeFormSheet();
       renderAll();
-      toast('کار ذخیره شد');
+      toast('کار با تاریخ شمسی ذخیره شد');
     }
 
     // =========================================================
-    // 8. APPLE SHORTCUTS INTEGRATION
-    // =========================================================
-    function fireAppleShortcut(time, title) {
-      const name = (settings.shortcutName || 'SetTaskAlarm').trim();
-      const payload = `${time}|${title}`;
-      window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(name)}&input=text&text=${encodeURIComponent(payload)}`;
-    }
-
-    function testShortcut() {
-      const d = new Date(Date.now() + 5 * 60000);
-      fireAppleShortcut(toHHMM(d), 'تست آلارم یادم نره');
-    }
-
-    // =========================================================
-    // 9. VOICE-TO-TASK & TEXT-TO-TASK WITH GEMINI
+    // 12. VOICE AI RECORDING & SMART PARSING (GEMINI)
     // =========================================================
     async function toggleVoiceRecording() {
       unlockAudio();
       document.getElementById('voiceErrorBox').classList.add('hidden');
-      if (isRecording) {
-        stopRecording();
-      } else {
-        await startRecording();
-      }
+      if (isRecording) stopRecording();
+      else await startRecording();
     }
 
     async function startRecording() {
-      const key = cleanApiKey(settings.apiKey);
-      if (!key) {
+      if (!cleanApiKey(settings.apiKey)) {
         toast('اول کلید جمینای رو تو بخش «بیشتر» وارد کن');
         switchTab('more');
         return;
@@ -1468,7 +1920,7 @@
       try {
         audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         audioChunks = [];
-        const mimes = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/aac'];
+        const mimes = ['audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm'];
         const chosen = mimes.find(m => window.MediaRecorder?.isTypeSupported?.(m)) || '';
         mediaRecorder = chosen ? new MediaRecorder(audioStream, { mimeType: chosen }) : new MediaRecorder(audioStream);
 
@@ -1494,7 +1946,7 @@
         clearInterval(recTimer);
         document.getElementById('voiceWave').classList.add('hidden');
         document.getElementById('orbLabel').textContent = 'در حال تحلیل...';
-        document.getElementById('voiceHint').textContent = 'جمینای داره ویست رو می‌فهمه...';
+        document.getElementById('voiceHint').textContent = 'جمینای داره ویست رو تحلیل می‌کنه...';
         mediaRecorder.stop();
       }
     }
@@ -1566,29 +2018,31 @@
         const apiKey = cleanApiKey(settings.apiKey);
         if (!settings.activeModel) {
           const disc = await discoverAndTestGemini(apiKey);
-          if (!disc.ok) {
-            showVoiceError(disc.error);
-            return;
-          }
+          if (!disc.ok) { showVoiceError(disc.error); return; }
         }
 
         const now = new Date();
-        const shamsiNow = new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(now);
+        const todayIso = toISODate(now);
+        const todayShamsi = formatShamsiFull(todayIso);
+        const weekdayFa = PERSIAN_WEEKDAYS[now.getDay()];
+
         const sysPrompt = `You are a Persian task extraction assistant.
-Current Gregorian date: ${toISODate(now)} (${now.toLocaleDateString('en-US', { weekday: 'long' })})
-Current Persian Shamsi date: ${shamsiNow}
+Current Gregorian date: ${todayIso}
+Current Jalali (Shamsi) date: ${todayShamsi}
+Current Persian weekday: ${weekdayFa}
 Current local time: ${toHHMM(now)} (24-hour format)
 
-Extract one task from the user's Persian voice or text. Resolve relative Persian times accurately (e.g., فردا ساعت ۵ عصر -> tomorrow 17:00, امشب ساعت ۹ -> today 21:00). If no time is specified, default to 1 hour from now.
-If the user mentions مهم / خیلی مهمه / آلارم / زنگ / فوری, set priority="critical" and setAlarm=true.
-Return ONLY valid JSON matching this schema:
-{"title":"string","date":"YYYY-MM-DD","time":"HH:MM","priority":"normal"|"important"|"critical","setAlarm":true|false,"nagEnabled":true|false,"notes":"string"}`;
+Extract one task from the user's Persian voice or text. Accurately convert relative Persian phrases (e.g. "پنج روز دیگه، دوشنبه ساعت ۹ شب", "بیستم بهمن ساعت ۱۰ صبح", "فردا عصر") into the exact Gregorian YYYY-MM-DD date and 24-hour HH:mm time.
+If no time is mentioned, default to 1 hour from now.
+If the user mentions مهم / خیلی مهمه / آلارم / زنگ / فوری, set priority="critical" and needsAlert=true.
+Return ONLY strict JSON matching:
+{"title":"string","date":"YYYY-MM-DD","time":"HH:mm","priority":"normal"|"important"|"critical","nagMode":true|false,"needsAlert":true|false}`;
 
         const parts = [];
         if (audioBlob) {
           const b64 = await blobToBase64(audioBlob);
           parts.push({ text: 'این ویس فارسی را تحلیل کن و خروجی JSON کار را بده.' });
-          parts.push({ inlineData: { mimeType, data: b64 } });
+          parts.push({ inline_data: { mime_type: mimeType, data: b64 } });
         } else {
           parts.push({ text: textPrompt });
         }
@@ -1606,10 +2060,8 @@ Return ONLY valid JSON matching this schema:
 
         let json = null;
         try { json = await res.json(); } catch (e) {}
-
         if (!res.ok) {
-          const errMsg = json?.error?.message || res.statusText || 'خطای نامشخص';
-          showVoiceError(`خطای جمینای (${res.status}): ${errMsg}`);
+          showVoiceError(`خطای جمینای (${res.status}): ${json?.error?.message || res.statusText}`);
           return;
         }
 
@@ -1617,32 +2069,37 @@ Return ONLY valid JSON matching this schema:
         rawText = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
         const parsed = JSON.parse(rawText);
 
-        const newTask = {
-          id: uid(),
+        const newTask = normalizeTask({
           title: parsed.title || 'کار جدید',
-          date: parsed.date || toISODate(now),
+          date: parsed.date || todayIso,
           time: parsed.time || toHHMM(new Date(now.getTime() + 3600000)),
-          priority: ['normal', 'important', 'critical'].includes(parsed.priority) ? parsed.priority : 'important',
-          setAlarm: Boolean(parsed.setAlarm || parsed.priority === 'critical'),
-          nagEnabled: parsed.nagEnabled !== false,
-          nagMinutes: settings.nagInterval || 10,
-          notes: parsed.notes || '',
-          completed: false,
-          lastNaggedAt: 0,
-          createdAt: Date.now()
-        };
+          priority: parsed.priority || 'important',
+          nagEnabled: parsed.nagMode !== false,
+          setAlarm: Boolean(parsed.needsAlert || parsed.priority === 'critical')
+        });
 
         tasks.unshift(newTask);
         saveTasks();
         renderAll();
 
-        // Show Confirmation Card with Prominent Gold iPhone Alarm Button
+        // Populate Result Card with Smart <=24h / >24h 1-Tap Button
+        const smartCfg = getSmartBtnConfig(newTask);
+        const pBadge = document.getElementById('vrPriorityBadge');
+        pBadge.textContent = newTask.priority === 'critical' ? 'حیاتی' : newTask.priority === 'important' ? 'مهم' : 'معمولی';
+        pBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${newTask.priority === 'critical' ? 'bg-rose-500/15 text-rose-400' : 'bg-blue-500/15 text-blue-400'}`;
+
+        const rBadge = document.getElementById('vrRouteBadge');
+        rBadge.textContent = smartCfg.within24 ? 'زیر ۲۴ ساعت (ساعت)' : 'بالای ۲۴ ساعت (یادآور)';
+        rBadge.className = `px-2 py-0.5 rounded-full text-[10px] font-bold ${smartCfg.within24 ? 'bg-amber-500/15 text-amber-400' : 'bg-cyan-500/15 text-cyan-400'}`;
+
         document.getElementById('vrTitle').textContent = newTask.title;
-        document.getElementById('vrMeta').textContent = `${formatJalali(newTask.date)} • ساعت ${faDigits(newTask.time)} • ${newTask.priority === 'critical' ? 'حیاتی' : newTask.priority === 'important' ? 'مهم' : 'معمولی'}`;
-        document.getElementById('vrNotes').textContent = newTask.notes || '';
-        const alarmBtn = document.getElementById('vrAlarmBtn');
-        document.getElementById('vrAlarmBtnText').textContent = `کوک کردن آلارم ${faDigits(newTask.time)} در ساعت آیفون`;
-        alarmBtn.onclick = () => fireAppleShortcut(newTask.time, newTask.title);
+        document.getElementById('vrMeta').textContent = `${formatShamsiFull(newTask.date)} • ساعت ${faDigits(newTask.time)}`;
+
+        const smartBtn = document.getElementById('vrSmartBtn');
+        smartBtn.className = `w-full h-12 rounded-2xl text-xs font-extrabold shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2 px-4 ${smartCfg.cls}`;
+        document.getElementById('vrSmartBtnText').textContent = smartCfg.label;
+        smartBtn.onclick = () => triggerSmartShortcut(newTask);
+
         document.getElementById('voiceResultCard').classList.remove('hidden');
         toast('کار با هوش مصنوعی ثبت شد');
       } catch (err) {
@@ -1653,7 +2110,7 @@ Return ONLY valid JSON matching this schema:
     }
 
     // =========================================================
-    // 10. NAG MODE & WEB AUDIO CHIME
+    // 13. NAG MODE & WEB AUDIO CHIME
     // =========================================================
     function checkNagTasks() {
       if (activeNagTaskId) return;
@@ -1672,8 +2129,13 @@ Return ONLY valid JSON matching this schema:
       activeNagTaskId = task.id;
       task.lastNaggedAt = Date.now();
       saveTasks();
+      const smartCfg = getSmartBtnConfig(task);
       document.getElementById('nagTime').textContent = faDigits(task.time);
+      document.getElementById('nagDateLabel').textContent = formatShamsiFull(task.date);
       document.getElementById('nagTitle').textContent = task.title;
+      const nagSmartBtn = document.getElementById('nagSmartBtn');
+      nagSmartBtn.textContent = smartCfg.label;
+      nagSmartBtn.className = `w-full h-12 rounded-2xl text-xs font-extrabold shadow-lg ${smartCfg.cls}`;
       bindHoldAction(document.getElementById('nagHoldBtn'), () => completeTask(task.id));
       document.getElementById('nagModal').classList.remove('hidden');
       if (settings.soundEnabled) startAlarmLoop();
@@ -1690,9 +2152,8 @@ Return ONLY valid JSON matching this schema:
       closeNagModal();
     }
 
-    function triggerShortcutForNag() {
-      const t = tasks.find(x => x.id === activeNagTaskId);
-      if (t) fireAppleShortcut(t.time, t.title);
+    function triggerSmartShortcutForNag() {
+      if (activeNagTaskId) triggerSmartShortcutById(activeNagTaskId);
     }
 
     function unlockAudio() {
@@ -1730,11 +2191,12 @@ Return ONLY valid JSON matching this schema:
     }
 
     // =========================================================
-    // 11. SETTINGS & BACKUP
+    // 14. SETTINGS & BACKUP
     // =========================================================
     function hydrateSettingsForm() {
       document.getElementById('settingApiKey').value = settings.apiKey || '';
-      document.getElementById('settingShortcutName').value = settings.shortcutName || 'SetTaskAlarm';
+      document.getElementById('settingAlarmShortcut').value = settings.alarmShortcutName || 'SetTaskAlarm';
+      document.getElementById('settingReminderShortcut').value = settings.reminderShortcutName || 'SetTaskReminder';
       document.getElementById('settingNagInterval').value = String(settings.nagInterval || 10);
       document.getElementById('settingSoundEnabled').checked = settings.soundEnabled !== false;
       populateModelDropdown();
@@ -1751,7 +2213,8 @@ Return ONLY valid JSON matching this schema:
     function saveSettings() {
       settings.apiKey = cleanApiKey(document.getElementById('settingApiKey').value);
       document.getElementById('settingApiKey').value = settings.apiKey;
-      settings.shortcutName = document.getElementById('settingShortcutName').value.trim() || 'SetTaskAlarm';
+      settings.alarmShortcutName = document.getElementById('settingAlarmShortcut').value.trim() || 'SetTaskAlarm';
+      settings.reminderShortcutName = document.getElementById('settingReminderShortcut').value.trim() || 'SetTaskReminder';
       settings.nagInterval = Number(document.getElementById('settingNagInterval').value || 10);
       settings.soundEnabled = document.getElementById('settingSoundEnabled').checked;
       saveSettingsStore();
@@ -1768,6 +2231,20 @@ Return ONLY valid JSON matching this schema:
       toast('فایل پشتیبان دانلود شد');
     }
 
+    function copyBackupJson() {
+      const ta = document.createElement('textarea');
+      ta.value = JSON.stringify({ tasks }, null, 2);
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast('متن بکاپ در کلیپ‌بورد کپی شد');
+      } catch (e) {
+        toast('کپی انجام نشد');
+      }
+      document.body.removeChild(ta);
+    }
+
     function importData(e) {
       const f = e.target.files?.[0];
       if (!f) return;
@@ -1775,7 +2252,12 @@ Return ONLY valid JSON matching this schema:
       r.onload = ev => {
         try {
           const p = JSON.parse(ev.target.result);
-          if (Array.isArray(p.tasks)) { tasks = p.tasks; saveTasks(); renderAll(); toast('اطلاعات بازیابی شد'); }
+          if (Array.isArray(p.tasks)) {
+            tasks = p.tasks.map(normalizeTask);
+            saveTasks();
+            renderAll();
+            toast('اطلاعات با موفقیت بازیابی شد');
+          }
         } catch (err) { toast('فایل معتبر نیست'); }
       };
       r.readAsText(f);
